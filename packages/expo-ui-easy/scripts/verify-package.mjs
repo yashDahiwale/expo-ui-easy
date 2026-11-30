@@ -8,7 +8,9 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
-const packed = JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json'], { cwd: root, encoding: 'utf8' }))[0];
+const output = JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json'], { cwd: root, encoding: 'utf8' }));
+const packed = Array.isArray(output) ? output[0] : output[pkg.name];
+if (!packed || !Array.isArray(packed.files)) throw new Error('npm pack did not return package file metadata');
 const files = new Set(packed.files.map((f) => f.path));
 const problems = [];
 

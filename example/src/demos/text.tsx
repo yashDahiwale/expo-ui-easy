@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import type { TextFieldRef } from '@expo/ui/jetpack-compose';
-import { BasicTextField, Box, Column, Host, Icon, Text, TextField, background, fillMaxWidth, paddingAll, useNativeState } from 'expo-ui-easy';
+import { Box, Column, Host, Icon, Text, TextField, background, fillMaxWidth, paddingAll, useNativeState } from 'expo-ui-easy';
 import { ICONS } from '../icons';
 import { ActionButton, PreviewSection, StateRow } from '../ui';
 
@@ -154,6 +154,7 @@ export function TextFieldDemo() {
           </Column>
         </Host>
       </PreviewSection>
+      <BasicTextFieldDemo />
     </>
   );
 }
@@ -165,13 +166,13 @@ export function BasicTextFieldDemo() {
       title="Decoration box"
       description="The undecorated field: you supply the look through DecorationBox, with InnerTextField where the text goes.">
       <Host matchContents={{ vertical: true }} style={{ alignSelf: 'stretch' }}>
-        <BasicTextField value={value}>
-          <BasicTextField.DecorationBox>
+        <TextField variant="basic" value={value}>
+          <TextField.DecorationBox>
             <Box modifiers={[fillMaxWidth(), background('#F3F4F6'), paddingAll(12)]}>
-              <BasicTextField.InnerTextField />
+              <TextField.InnerTextField />
             </Box>
-          </BasicTextField.DecorationBox>
-        </BasicTextField>
+          </TextField.DecorationBox>
+        </TextField>
       </Host>
     </PreviewSection>
   );

@@ -5,13 +5,7 @@ appId: dev.expouieasy.example
 - launchApp
 - tapOn: "Stress test"
 - tapOn: "Switch"
-- tapOn: "1000"
-- scrollUntilVisible:
-    element: "Compare all strategies @ 1000"
 - tapOn: "Compare all strategies @ 1000"
 - extendedWaitUntil:
-    visible: "Running: compare.*"
+    visible: "Benchmark complete: compare"
     timeout: 20000
-- extendedWaitUntil:
-    notVisible: "Running: compare.*"
-    timeout: 900000

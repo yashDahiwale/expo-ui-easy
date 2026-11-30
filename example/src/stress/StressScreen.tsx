@@ -63,6 +63,7 @@ export function StressScreen(): ReactNode {
   const [panelOpen, setPanelOpen] = useState(true);
   const [results, setResults] = useState<readonly BenchResult[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
+  const [completedRun, setCompletedRun] = useState<string | null>(null);
   const [version, setVersion] = useState(0);
 
   const pending = useRef<Pending | null>(null);
@@ -149,11 +150,13 @@ export function StressScreen(): ReactNode {
   const run = async (label: string, job: () => Promise<void>): Promise<void> => {
     if (busy !== null || pending.current !== null) return;
     cancel.current = false;
+    setCompletedRun(null);
     setBusy(label);
     try {
       await job();
     } finally {
       setBusy(null);
+      setCompletedRun(label);
     }
   };
 
@@ -293,6 +296,13 @@ export function StressScreen(): ReactNode {
         </Text>
         <FpsBadge />
         </View>
+        {completedRun !== null ? (
+          <Text
+            accessibilityLabel={`Benchmark complete: ${completedRun}`}
+            style={[styles.complete, { color: t.subtle }]}>
+            {`Completed: ${completedRun}`}
+          </Text>
+        ) : null}
 
         <View style={styles.buttons}>
           <ActionButton label={`Mount ${count}`} onPress={onMount} disabled={disabled || unsupported} />
@@ -300,6 +310,13 @@ export function StressScreen(): ReactNode {
           <ActionButton label="Change 1" onPress={onOne} disabled={disabled || !mounted} />
           <ActionButton label="Burst 5s" onPress={onBurst} disabled={disabled || !mounted} />
           <ActionButton label="Unmount" tone="neutral" onPress={onUnmount} disabled={disabled || !mounted} />
+          <ActionButton
+            testID="stress-compare-all"
+            accessibilityLabel={`Compare all strategies at ${count} rows`}
+            label={`Compare all strategies @ ${count}`}
+            onPress={onMatrix}
+            disabled={disabled}
+          />
           <ActionButton
             label={busy !== null ? 'Cancel' : panelOpen ? 'Hide ▾' : 'Setup ▴'}
             tone={busy !== null ? 'danger' : 'neutral'}
@@ -323,7 +340,15 @@ export function StressScreen(): ReactNode {
             <Text style={[styles.heading, { color: t.subtle }]}>CONTROL</Text>
             <View style={styles.chips}>
               {CONTROL_KINDS.map((k) => (
-                <Chip key={k} label={KIND_LABELS[k]} selected={k === kind} disabled={disabled} onPress={() => setKind(k)} />
+                <Chip
+                  key={k}
+                  testID={`stress-control-${k}`}
+                  accessibilityLabel={`Stress control ${KIND_LABELS[k]}`}
+                  label={KIND_LABELS[k]}
+                  selected={k === kind}
+                  disabled={disabled}
+                  onPress={() => setKind(k)}
+                />
               ))}
             </View>
             {!info.native && kind === 'mixed' ? (
@@ -336,7 +361,15 @@ export function StressScreen(): ReactNode {
             <Text style={[styles.heading, { color: t.subtle }]}>ROWS</Text>
             <View style={styles.chips}>
               {COUNTS.map((n) => (
-                <Chip key={n} label={String(n)} selected={n === count} disabled={disabled} onPress={() => setCount(n)} />
+                <Chip
+                  key={n}
+                  testID={`stress-count-${n}`}
+                  accessibilityLabel={`Stress count ${n}`}
+                  label={String(n)}
+                  selected={n === count}
+                  disabled={disabled}
+                  onPress={() => setCount(n)}
+                />
               ))}
             </View>
             {info.rendersAll && count >= MAX_AUTO_ALL_ROWS ? (
@@ -346,7 +379,6 @@ export function StressScreen(): ReactNode {
             <Text style={[styles.heading, { color: t.subtle }]}>AUTOMATED</Text>
             <View style={styles.chips}>
               <ActionButton label="Suite: 500 → 5000" onPress={onSuite} disabled={disabled || unsupported} />
-              <ActionButton label={`Compare all strategies @ ${count}`} onPress={onMatrix} disabled={disabled} />
             </View>
             <Text style={[styles.hint, { color: t.subtle }]}>
               Each cycle = mount, flip all rows, change one row, unmount. Non-virtualized strategies are skipped above {MAX_AUTO_ALL_ROWS} rows.
@@ -388,6 +420,7 @@ const styles = StyleSheet.create({
   summaryRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   summaryText: { flex: 1 },
   summary: { fontSize: 12, fontFamily: 'monospace' },
+  complete: { fontSize: 11, fontFamily: 'monospace', fontWeight: '600' },
   buttons: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   panel: { maxHeight: 360 },
   panelContent: { gap: 8, paddingBottom: 12 },

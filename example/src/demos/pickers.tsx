@@ -1,16 +1,47 @@
 import { useState } from 'react';
-import { Button, DatePickerDialog, DateRangePicker, DateRangePickerDialog, DateTimePicker, TimePickerDialog } from 'expo-ui-easy';
+import { Button, DateTimePicker } from 'expo-ui-easy';
 import { PreviewSection, StateRow } from '../ui';
 
 const day = (d: Date | null | undefined): string => (d ? d.toDateString() : '?');
 
 export function DateTimePickerDemo() {
   const [picked, setPicked] = useState('-');
+  const [timeOpen, setTimeOpen] = useState(false);
+  const [rangeOpen, setRangeOpen] = useState(false);
   return (
-    <PreviewSection title="Inline picker" description="Dates arrive as Date objects.">
-      <DateTimePicker onDateSelected={(d) => setPicked(d ? d.toDateString() : 'none')} />
-      <StateRow text={`picked=${picked}`} />
-    </PreviewSection>
+    <>
+      <PreviewSection title="Inline date, time and date-time" description="`type` selects date (default), time, date-time or range.">
+        <DateTimePicker onDateSelected={(d) => setPicked(d ? d.toDateString() : 'none')} />
+        <DateTimePicker type="time" is24Hour onDateSelected={(d) => setPicked(d ? d.toTimeString().slice(0, 5) : 'none')} />
+        <DateTimePicker type="date-time" onDateSelected={(d) => setPicked(d ? d.toString() : 'none')} />
+        <StateRow text={`picked=${picked}`} />
+      </PreviewSection>
+      <PreviewSection title="Inline range">
+        <DateTimePicker type="range" onDateRangeSelected={(r) => setPicked(`${day(r.start)} to ${day(r.end)}`)} />
+      </PreviewSection>
+      <PreviewSection title="Dialogs">
+        <Button onPress={() => setTimeOpen(true)}>Pick a time</Button>
+        {timeOpen ? (
+          <DateTimePicker
+            type="time"
+            dialog
+            is24Hour
+            onDismissRequest={() => setTimeOpen(false)}
+            onDateSelected={(d) => { setTimeOpen(false); setPicked(d.toTimeString().slice(0, 5)); }}
+          />
+        ) : null}
+        <Button onPress={() => setRangeOpen(true)}>Pick a date range</Button>
+        {rangeOpen ? (
+          <DateTimePicker
+            type="range"
+            dialog
+            onDismissRequest={() => setRangeOpen(false)}
+            onDateRangeSelected={(r) => { setRangeOpen(false); setPicked(`${day(r.start)} to ${day(r.end)}`); }}
+          />
+        ) : null}
+      </PreviewSection>
+      <DatePickerDialogDemo />
+    </>
   );
 }
 
@@ -20,10 +51,11 @@ export function DatePickerDialogDemo() {
   return (
     <PreviewSection
       title="Date dialog"
-      code={`{open ? <DatePickerDialog onDismissRequest={close} onDateSelected={(date) => ...} /> : null}`}>
+      code={`{open ? <DateTimePicker dialog onDismissRequest={close} onDateSelected={(date) => ...} /> : null}`}>
       <Button onPress={() => setOpen(true)}>Pick a date</Button>
       {open ? (
-        <DatePickerDialog
+        <DateTimePicker
+          dialog
           onDismissRequest={() => setOpen(false)}
           onDateSelected={(d) => { setOpen(false); setPicked(d.toDateString()); }}
         />
@@ -40,7 +72,9 @@ export function TimePickerDialogDemo() {
     <PreviewSection title="Time dialog" description="`is24Hour` switches between 12 and 24 hour clocks.">
       <Button onPress={() => setOpen(true)}>Pick a time</Button>
       {open ? (
-        <TimePickerDialog
+        <DateTimePicker
+          type="time"
+          dialog
           onDismissRequest={() => setOpen(false)}
           is24Hour
           onDateSelected={(d) => { setOpen(false); setPicked(d.toTimeString().slice(0, 5)); }}
@@ -55,7 +89,7 @@ export function DateRangePickerDemo() {
   const [range, setRange] = useState('-');
   return (
     <PreviewSection title="Inline range picker" description="onDateRangeSelected receives { start, end } dates." requires={['DateRangePickerView']}>
-      <DateRangePicker onDateRangeSelected={(r) => setRange(`${day(r.start)} to ${day(r.end)}`)} />
+      <DateTimePicker type="range" onDateRangeSelected={(r) => setRange(`${day(r.start)} to ${day(r.end)}`)} />
       <StateRow text={`range=${range}`} />
     </PreviewSection>
   );
@@ -68,7 +102,9 @@ export function DateRangePickerDialogDemo() {
     <PreviewSection title="Date range dialog" requires={['DateRangePickerDialogView']}>
       <Button onPress={() => setOpen(true)}>Pick a date range</Button>
       {open ? (
-        <DateRangePickerDialog
+        <DateTimePicker
+          type="range"
+          dialog
           onDismissRequest={() => setOpen(false)}
           onDateRangeSelected={(r) => { setOpen(false); setRange(`${day(r.start)} to ${day(r.end)}`); }}
         />

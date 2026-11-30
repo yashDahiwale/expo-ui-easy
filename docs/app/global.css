@@ -10,3 +10,25 @@ html > body[data-scroll-locked] {
   margin-right: 0px !important;
   --removed-body-scroll-bar-size: 0px !important;
 }
+
+.home-showcase {
+  isolation: isolate;
+}
+
+.home-aurora {
+  position: absolute;
+  inset: -180px 0 auto;
+  z-index: -1;
+  height: 720px;
+  background:
+    radial-gradient(ellipse at 25% 20%, rgba(56, 189, 248, 0.14), transparent 42%),
+    radial-gradient(ellipse at 58% 30%, rgba(99, 102, 241, 0.13), transparent 44%),
+    radial-gradient(ellipse at 78% 18%, rgba(168, 85, 247, 0.1), transparent 36%);
+  filter: blur(36px);
+  pointer-events: none;
+}
+
+.home-glass-card {
+  background: linear-gradient(145deg, rgba(19, 23, 34, 0.82), rgba(11, 14, 20, 0.72));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}

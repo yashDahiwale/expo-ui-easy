@@ -9,70 +9,14 @@ declare function assertTrue<T extends true>(): void;
 declare function assertFalse<T extends false>(): void;
 
 export function contract(): void {
-  // Switch
-  assertTrue<Has<typeof Expo.Switch, 'onCheckedChange'>>(); // rename target exists in Expo
-  assertFalse<Has<typeof Expo.Switch, 'onValueChange'>>(); // RN name does not shadow an Expo prop
-  assertFalse<Has<typeof Expo.Switch, 'style'>>(); // no Expo style: the Host style is style
-  // Checkbox
-  assertTrue<Has<typeof Expo.Checkbox, 'onCheckedChange'>>(); // rename target exists in Expo
-  assertFalse<Has<typeof Expo.Checkbox, 'onValueChange'>>(); // RN name does not shadow an Expo prop
-  assertFalse<Has<typeof Expo.Checkbox, 'style'>>(); // no Expo style: the Host style is style
   // RadioButton
   assertFalse<Has<typeof Expo.RadioButton, 'style'>>(); // no Expo style: the Host style is style
-  // TriStateCheckbox
-  assertFalse<Has<typeof Expo.TriStateCheckbox, 'style'>>(); // no Expo style: the Host style is style
   // ToggleButton
   assertTrue<Has<typeof Expo.ToggleButton, 'onCheckedChange'>>(); // rename target exists in Expo
   assertFalse<Has<typeof Expo.ToggleButton, 'onValueChange'>>(); // RN name does not shadow an Expo prop
   assertFalse<Has<typeof Expo.ToggleButton, 'style'>>(); // no Expo style: the Host style is style
-  // SegmentedButton
-  assertTrue<Has<typeof Expo.SegmentedButton, 'onCheckedChange'>>(); // rename target exists in Expo
-  assertFalse<Has<typeof Expo.SegmentedButton, 'onValueChange'>>(); // RN name does not shadow an Expo prop
-  assertFalse<Has<typeof Expo.SegmentedButton, 'style'>>(); // no Expo style: the Host style is style
-  // SingleChoiceSegmentedButtonRow
-  assertFalse<Has<typeof Expo.SingleChoiceSegmentedButtonRow, 'style'>>(); // no Expo style: the Host style is style
-  // MultiChoiceSegmentedButtonRow
-  assertFalse<Has<typeof Expo.MultiChoiceSegmentedButtonRow, 'style'>>(); // no Expo style: the Host style is style
-  // SyncSwitch
-  assertFalse<Has<typeof Expo.SyncSwitch, 'style'>>(); // no Expo style: the Host style is style
-  // AssistChip
-  assertFalse<Has<typeof Expo.AssistChip, 'style'>>(); // no Expo style: the Host style is style
-  // FilterChip
-  assertFalse<Has<typeof Expo.FilterChip, 'style'>>(); // no Expo style: the Host style is style
-  // InputChip
-  assertFalse<Has<typeof Expo.InputChip, 'style'>>(); // no Expo style: the Host style is style
-  // SuggestionChip
-  assertFalse<Has<typeof Expo.SuggestionChip, 'style'>>(); // no Expo style: the Host style is style
-  // Slider
-  assertFalse<Has<typeof Expo.Slider, 'style'>>(); // no Expo style: the Host style is style
-  // RangeSlider
-  assertFalse<Has<typeof Expo.RangeSlider, 'style'>>(); // no Expo style: the Host style is style
-  // VerticalSlider
-  assertFalse<Has<typeof Expo.VerticalSlider, 'style'>>(); // no Expo style: the Host style is style
-  // BasicTextField
-  assertTrue<Has<typeof Expo.BasicTextField, 'onValueChange'>>(); // rename target exists in Expo
-  assertFalse<Has<typeof Expo.BasicTextField, 'onChangeText'>>(); // RN name does not shadow an Expo prop
-  assertFalse<Has<typeof Expo.BasicTextField, 'style'>>(); // no Expo style: the Host style is style
   // SplitButtonLayout
   assertFalse<Has<typeof Expo.SplitButtonLayout, 'style'>>(); // no Expo style: the Host style is style
-  // CircularProgressIndicator
-  assertFalse<Has<typeof Expo.CircularProgressIndicator, 'style'>>(); // no Expo style: the Host style is style
-  // CircularWavyProgressIndicator
-  assertFalse<Has<typeof Expo.CircularWavyProgressIndicator, 'style'>>(); // no Expo style: the Host style is style
-  // LinearProgressIndicator
-  assertFalse<Has<typeof Expo.LinearProgressIndicator, 'style'>>(); // no Expo style: the Host style is style
-  // LinearWavyProgressIndicator
-  assertFalse<Has<typeof Expo.LinearWavyProgressIndicator, 'style'>>(); // no Expo style: the Host style is style
-  // DateTimePicker
-  assertFalse<Has<typeof Expo.DateTimePicker, 'style'>>(); // no Expo style: the Host style is style
-  // DateRangePicker
-  assertFalse<Has<typeof Expo.DateRangePicker, 'style'>>(); // no Expo style: the Host style is style
-  // DatePickerDialog
-  assertFalse<Has<typeof Expo.DatePickerDialog, 'style'>>(); // no Expo style: the Host style is style
-  // DateRangePickerDialog
-  assertFalse<Has<typeof Expo.DateRangePickerDialog, 'style'>>(); // no Expo style: the Host style is style
-  // TimePickerDialog
-  assertFalse<Has<typeof Expo.TimePickerDialog, 'style'>>(); // no Expo style: the Host style is style
   // Row
   assertFalse<Has<typeof Expo.Row, 'style'>>(); // no Expo style: the Host style is style
   // Column
@@ -89,14 +33,6 @@ export function contract(): void {
   assertFalse<Has<typeof Expo.Surface, 'style'>>(); // no Expo style: the Host style is style
   // ListItem
   assertFalse<Has<typeof Expo.ListItem, 'style'>>(); // no Expo style: the Host style is style
-  // VerticalDivider
-  assertFalse<Has<typeof Expo.VerticalDivider, 'style'>>(); // no Expo style: the Host style is style
-  // Badge
-  assertFalse<Has<typeof Expo.Badge, 'style'>>(); // no Expo style: the Host style is style
-  // BadgedBox
-  assertFalse<Has<typeof Expo.BadgedBox, 'style'>>(); // no Expo style: the Host style is style
-  // HorizontalDivider
-  assertFalse<Has<typeof Expo.HorizontalDivider, 'style'>>(); // no Expo style: the Host style is style
   // Icon
   assertFalse<Has<typeof Expo.Icon, 'style'>>(); // no Expo style: the Host style is style
   // Image
@@ -107,54 +43,22 @@ export function contract(): void {
   assertFalse<Has<typeof Expo.LazyColumn, 'style'>>(); // no Expo style: the Host style is style
   // LazyRow
   assertFalse<Has<typeof Expo.LazyRow, 'style'>>(); // no Expo style: the Host style is style
-  // HorizontalPager
-  assertFalse<Has<typeof Expo.HorizontalPager, 'style'>>(); // no Expo style: the Host style is style
-  // HorizontalCenteredHeroCarousel
-  assertFalse<Has<typeof Expo.HorizontalCenteredHeroCarousel, 'style'>>(); // no Expo style: the Host style is style
-  // HorizontalMultiBrowseCarousel
-  assertFalse<Has<typeof Expo.HorizontalMultiBrowseCarousel, 'style'>>(); // no Expo style: the Host style is style
-  // HorizontalUncontainedCarousel
-  assertFalse<Has<typeof Expo.HorizontalUncontainedCarousel, 'style'>>(); // no Expo style: the Host style is style
   // PullToRefreshBox
   assertFalse<Has<typeof Expo.PullToRefreshBox, 'style'>>(); // no Expo style: the Host style is style
-  // AlertDialog
-  assertFalse<Has<typeof Expo.AlertDialog, 'style'>>(); // no Expo style: the Host style is style
-  // BasicAlertDialog
-  assertFalse<Has<typeof Expo.BasicAlertDialog, 'style'>>(); // no Expo style: the Host style is style
-  // ModalBottomSheet
-  assertFalse<Has<typeof Expo.ModalBottomSheet, 'style'>>(); // no Expo style: the Host style is style
-  // DropdownMenu
-  assertTrue<Has<typeof Expo.DropdownMenu, 'style'>>(); // Expo has its own style, so the Host style is containerStyle
-  // DropdownMenuPopup
-  assertFalse<Has<typeof Expo.DropdownMenuPopup, 'style'>>(); // no Expo style: the Host style is style
-  // DropdownMenuGroup
-  assertFalse<Has<typeof Expo.DropdownMenuGroup, 'style'>>(); // no Expo style: the Host style is style
-  // DropdownMenuItem
-  assertFalse<Has<typeof Expo.DropdownMenuItem, 'style'>>(); // no Expo style: the Host style is style
-  // SelectableDropdownMenuItem
-  assertFalse<Has<typeof Expo.SelectableDropdownMenuItem, 'style'>>(); // no Expo style: the Host style is style
-  // ExposedDropdownMenuBox
-  assertFalse<Has<typeof Expo.ExposedDropdownMenuBox, 'style'>>(); // no Expo style: the Host style is style
-  // ExposedDropdownMenu
-  assertFalse<Has<typeof Expo.ExposedDropdownMenu, 'style'>>(); // no Expo style: the Host style is style
-  // Snackbar
-  assertFalse<Has<typeof Expo.Snackbar, 'style'>>(); // no Expo style: the Host style is style
-  // SnackbarHost
-  assertFalse<Has<typeof Expo.SnackbarHost, 'style'>>(); // no Expo style: the Host style is style
-  // TooltipBox
-  assertFalse<Has<typeof Expo.TooltipBox, 'style'>>(); // no Expo style: the Host style is style
   // TopAppBar
   assertFalse<Has<typeof Expo.TopAppBar, 'style'>>(); // no Expo style: the Host style is style
-  // NavigationBar
-  assertFalse<Has<typeof Expo.NavigationBar, 'style'>>(); // no Expo style: the Host style is style
-  // SearchBar
-  assertFalse<Has<typeof Expo.SearchBar, 'style'>>(); // no Expo style: the Host style is style
-  // DockedSearchBar
-  assertFalse<Has<typeof Expo.DockedSearchBar, 'style'>>(); // no Expo style: the Host style is style
-  // HorizontalFloatingToolbar
-  assertFalse<Has<typeof Expo.HorizontalFloatingToolbar, 'style'>>(); // no Expo style: the Host style is style
-  // NavigationBarItem
-  assertFalse<Has<typeof Expo.NavigationBarItem, 'style'>>(); // no Expo style: the Host style is style
+  // Switch
+  assertTrue<Has<typeof Expo.Switch, 'onCheckedChange'>>(); // rename target exists in Expo
+  assertFalse<Has<typeof Expo.Switch, 'onValueChange'>>(); // RN name does not shadow an Expo prop
+  assertFalse<Has<typeof Expo.Switch, 'style'>>(); // no Expo style: the Host style is style
+  // Switch (SyncSwitch)
+  assertFalse<Has<typeof Expo.SyncSwitch, 'style'>>(); // no Expo style: the Host style is style
+  // Checkbox
+  assertTrue<Has<typeof Expo.Checkbox, 'onCheckedChange'>>(); // rename target exists in Expo
+  assertFalse<Has<typeof Expo.Checkbox, 'onValueChange'>>(); // RN name does not shadow an Expo prop
+  assertFalse<Has<typeof Expo.Checkbox, 'style'>>(); // no Expo style: the Host style is style
+  // Checkbox (TriStateCheckbox)
+  assertFalse<Has<typeof Expo.TriStateCheckbox, 'style'>>(); // no Expo style: the Host style is style
   // IconToggleButton
   assertTrue<Has<typeof Expo.IconToggleButton, 'onCheckedChange'>>(); // rename target exists in Expo
   assertFalse<Has<typeof Expo.IconToggleButton, 'onValueChange'>>(); // RN name does not shadow an Expo prop
@@ -167,6 +71,28 @@ export function contract(): void {
   assertTrue<Has<typeof Expo.OutlinedIconToggleButton, 'onCheckedChange'>>(); // rename target exists in Expo
   assertFalse<Has<typeof Expo.OutlinedIconToggleButton, 'onValueChange'>>(); // RN name does not shadow an Expo prop
   assertFalse<Has<typeof Expo.OutlinedIconToggleButton, 'style'>>(); // no Expo style: the Host style is style
+  // SegmentedButton
+  assertTrue<Has<typeof Expo.SegmentedButton, 'onCheckedChange'>>(); // rename target exists in Expo
+  assertFalse<Has<typeof Expo.SegmentedButton, 'onValueChange'>>(); // RN name does not shadow an Expo prop
+  assertFalse<Has<typeof Expo.SegmentedButton, 'style'>>(); // no Expo style: the Host style is style
+  // SegmentedButton (SingleChoiceSegmentedButtonRow)
+  assertFalse<Has<typeof Expo.SingleChoiceSegmentedButtonRow, 'style'>>(); // no Expo style: the Host style is style
+  // SegmentedButton (MultiChoiceSegmentedButtonRow)
+  assertFalse<Has<typeof Expo.MultiChoiceSegmentedButtonRow, 'style'>>(); // no Expo style: the Host style is style
+  // Chip (AssistChip)
+  assertFalse<Has<typeof Expo.AssistChip, 'style'>>(); // no Expo style: the Host style is style
+  // Chip (FilterChip)
+  assertFalse<Has<typeof Expo.FilterChip, 'style'>>(); // no Expo style: the Host style is style
+  // Chip (InputChip)
+  assertFalse<Has<typeof Expo.InputChip, 'style'>>(); // no Expo style: the Host style is style
+  // Chip (SuggestionChip)
+  assertFalse<Has<typeof Expo.SuggestionChip, 'style'>>(); // no Expo style: the Host style is style
+  // Slider
+  assertFalse<Has<typeof Expo.Slider, 'style'>>(); // no Expo style: the Host style is style
+  // Slider (RangeSlider)
+  assertFalse<Has<typeof Expo.RangeSlider, 'style'>>(); // no Expo style: the Host style is style
+  // Slider (VerticalSlider)
+  assertFalse<Has<typeof Expo.VerticalSlider, 'style'>>(); // no Expo style: the Host style is style
   // IconButton
   assertFalse<Has<typeof Expo.IconButton, 'style'>>(); // no Expo style: the Host style is style
   // IconButton (FilledIconButton)
@@ -183,6 +109,14 @@ export function contract(): void {
   assertFalse<Has<typeof Expo.LargeFloatingActionButton, 'style'>>(); // no Expo style: the Host style is style
   // FloatingActionButton (ExtendedFloatingActionButton)
   assertFalse<Has<typeof Expo.ExtendedFloatingActionButton, 'style'>>(); // no Expo style: the Host style is style
+  // ProgressIndicator (CircularProgressIndicator)
+  assertFalse<Has<typeof Expo.CircularProgressIndicator, 'style'>>(); // no Expo style: the Host style is style
+  // ProgressIndicator (LinearProgressIndicator)
+  assertFalse<Has<typeof Expo.LinearProgressIndicator, 'style'>>(); // no Expo style: the Host style is style
+  // ProgressIndicator (CircularWavyProgressIndicator)
+  assertFalse<Has<typeof Expo.CircularWavyProgressIndicator, 'style'>>(); // no Expo style: the Host style is style
+  // ProgressIndicator (LinearWavyProgressIndicator)
+  assertFalse<Has<typeof Expo.LinearWavyProgressIndicator, 'style'>>(); // no Expo style: the Host style is style
   // LoadingIndicator
   assertFalse<Has<typeof Expo.LoadingIndicator, 'style'>>(); // no Expo style: the Host style is style
   // LoadingIndicator (ContainedLoadingIndicator)
@@ -193,4 +127,26 @@ export function contract(): void {
   assertFalse<Has<typeof Expo.ElevatedCard, 'style'>>(); // no Expo style: the Host style is style
   // Card (OutlinedCard)
   assertFalse<Has<typeof Expo.OutlinedCard, 'style'>>(); // no Expo style: the Host style is style
+  // Badge
+  assertFalse<Has<typeof Expo.Badge, 'style'>>(); // no Expo style: the Host style is style
+  // Badge (BadgedBox)
+  assertFalse<Has<typeof Expo.BadgedBox, 'style'>>(); // no Expo style: the Host style is style
+  // Divider (HorizontalDivider)
+  assertFalse<Has<typeof Expo.HorizontalDivider, 'style'>>(); // no Expo style: the Host style is style
+  // Divider (VerticalDivider)
+  assertFalse<Has<typeof Expo.VerticalDivider, 'style'>>(); // no Expo style: the Host style is style
+  // Carousel (HorizontalMultiBrowseCarousel)
+  assertFalse<Has<typeof Expo.HorizontalMultiBrowseCarousel, 'style'>>(); // no Expo style: the Host style is style
+  // Carousel (HorizontalUncontainedCarousel)
+  assertFalse<Has<typeof Expo.HorizontalUncontainedCarousel, 'style'>>(); // no Expo style: the Host style is style
+  // Carousel (HorizontalCenteredHeroCarousel)
+  assertFalse<Has<typeof Expo.HorizontalCenteredHeroCarousel, 'style'>>(); // no Expo style: the Host style is style
+  // AlertDialog
+  assertFalse<Has<typeof Expo.AlertDialog, 'style'>>(); // no Expo style: the Host style is style
+  // AlertDialog (BasicAlertDialog)
+  assertFalse<Has<typeof Expo.BasicAlertDialog, 'style'>>(); // no Expo style: the Host style is style
+  // SearchBar
+  assertFalse<Has<typeof Expo.SearchBar, 'style'>>(); // no Expo style: the Host style is style
+  // SearchBar (DockedSearchBar)
+  assertFalse<Has<typeof Expo.DockedSearchBar, 'style'>>(); // no Expo style: the Host style is style
 }

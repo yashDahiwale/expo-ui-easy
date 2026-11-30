@@ -27,34 +27,10 @@ const FILL_PARENT = {
     flex: 1
   }
 };
-const RANGE_PICKER = {
-  hostProps: {
-    matchContents: false
-  },
-  style: {
-    alignSelf: 'stretch',
-    height: 480
-  }
-};
 
 // --- selection -------------------------------------------------------------
-export const Switch = wrap(Expo.Switch, {
-  displayName: 'Switch',
-  rename: {
-    onValueChange: 'onCheckedChange'
-  }
-});
-export const Checkbox = wrap(Expo.Checkbox, {
-  displayName: 'Checkbox',
-  rename: {
-    onValueChange: 'onCheckedChange'
-  }
-});
 export const RadioButton = wrap(Expo.RadioButton, {
   displayName: 'RadioButton'
-});
-export const TriStateCheckbox = wrap(Expo.TriStateCheckbox, {
-  displayName: 'TriStateCheckbox'
 });
 export const ToggleButton = wrap(Expo.ToggleButton, {
   displayName: 'ToggleButton',
@@ -62,51 +38,57 @@ export const ToggleButton = wrap(Expo.ToggleButton, {
     onValueChange: 'onCheckedChange'
   }
 });
-export const SegmentedButton = wrap(Expo.SegmentedButton, {
-  displayName: 'SegmentedButton',
-  rename: {
-    onValueChange: 'onCheckedChange'
+export const Switch = createVariants({
+  displayName: 'Switch',
+  prop: 'variant',
+  defaultVariant: 'standard',
+  variants: {
+    'standard': wrap(Expo.Switch, {
+      displayName: 'Switch',
+      rename: {
+        onValueChange: 'onCheckedChange'
+      }
+    }),
+    'sync': wrap(Expo.SyncSwitch, {
+      displayName: 'Switch'
+    })
+  },
+  staticsFrom: Object.assign({}, Expo.Switch)
+});
+export const Checkbox = createVariants({
+  displayName: 'Checkbox',
+  prop: 'variant',
+  defaultVariant: 'standard',
+  variants: {
+    'standard': wrap(Expo.Checkbox, {
+      displayName: 'Checkbox',
+      rename: {
+        onValueChange: 'onCheckedChange'
+      }
+    }),
+    'tri-state': wrap(Expo.TriStateCheckbox, {
+      displayName: 'Checkbox'
+    })
   }
-});
-export const SingleChoiceSegmentedButtonRow = wrap(Expo.SingleChoiceSegmentedButtonRow, {
-  displayName: 'SingleChoiceSegmentedButtonRow'
-});
-export const MultiChoiceSegmentedButtonRow = wrap(Expo.MultiChoiceSegmentedButtonRow, {
-  displayName: 'MultiChoiceSegmentedButtonRow'
-});
-export const SyncSwitch = wrap(Expo.SyncSwitch, {
-  displayName: 'SyncSwitch'
-});
-export const AssistChip = wrap(Expo.AssistChip, {
-  displayName: 'AssistChip'
-});
-export const FilterChip = wrap(Expo.FilterChip, {
-  displayName: 'FilterChip'
-});
-export const InputChip = wrap(Expo.InputChip, {
-  displayName: 'InputChip'
-});
-export const SuggestionChip = wrap(Expo.SuggestionChip, {
-  displayName: 'SuggestionChip'
 });
 export const IconToggleButton = createVariants({
   displayName: 'IconToggleButton',
   prop: 'variant',
   defaultVariant: 'standard',
   variants: {
-    standard: wrap(Expo.IconToggleButton, {
+    'standard': wrap(Expo.IconToggleButton, {
       displayName: 'IconToggleButton',
       rename: {
         onValueChange: 'onCheckedChange'
       }
     }),
-    filled: wrap(Expo.FilledIconToggleButton, {
+    'filled': wrap(Expo.FilledIconToggleButton, {
       displayName: 'IconToggleButton',
       rename: {
         onValueChange: 'onCheckedChange'
       }
     }),
-    outlined: wrap(Expo.OutlinedIconToggleButton, {
+    'outlined': wrap(Expo.OutlinedIconToggleButton, {
       displayName: 'IconToggleButton',
       rename: {
         onValueChange: 'onCheckedChange'
@@ -114,26 +96,67 @@ export const IconToggleButton = createVariants({
     })
   }
 });
+export const SegmentedButton = createVariants({
+  displayName: 'SegmentedButton',
+  prop: 'mode',
+  defaultVariant: 'item',
+  variants: {
+    'item': wrap(Expo.SegmentedButton, {
+      displayName: 'SegmentedButton',
+      rename: {
+        onValueChange: 'onCheckedChange'
+      }
+    }),
+    'single': wrap(Expo.SingleChoiceSegmentedButtonRow, {
+      displayName: 'SegmentedButton'
+    }),
+    'multiple': wrap(Expo.MultiChoiceSegmentedButtonRow, {
+      displayName: 'SegmentedButton'
+    })
+  },
+  staticsFrom: Object.assign({}, Expo.SegmentedButton)
+});
+export const Chip = createVariants({
+  displayName: 'Chip',
+  prop: 'variant',
+  defaultVariant: 'assist',
+  variants: {
+    'assist': wrap(Expo.AssistChip, {
+      displayName: 'Chip'
+    }),
+    'filter': wrap(Expo.FilterChip, {
+      displayName: 'Chip'
+    }),
+    'input': wrap(Expo.InputChip, {
+      displayName: 'Chip'
+    }),
+    'suggestion': wrap(Expo.SuggestionChip, {
+      displayName: 'Chip'
+    })
+  },
+  staticsFrom: Object.assign({}, Expo.AssistChip, Expo.FilterChip, Expo.InputChip, Expo.SuggestionChip)
+});
 // --- sliders ---------------------------------------------------------------
-export const Slider = wrap(Expo.Slider, {
+export const Slider = createVariants({
   displayName: 'Slider',
-  hostDefaults: STRETCH,
-  leadingModifiers: FILL_WIDTH
-});
-export const RangeSlider = wrap(Expo.RangeSlider, {
-  displayName: 'RangeSlider',
-  hostDefaults: STRETCH,
-  leadingModifiers: FILL_WIDTH
-});
-export const VerticalSlider = wrap(Expo.VerticalSlider, {
-  displayName: 'VerticalSlider'
-});
-// --- text ------------------------------------------------------------------
-export const BasicTextField = wrap(Expo.BasicTextField, {
-  displayName: 'BasicTextField',
-  rename: {
-    onChangeText: 'onValueChange'
-  }
+  prop: 'variant',
+  defaultVariant: 'standard',
+  variants: {
+    'standard': wrap(Expo.Slider, {
+      displayName: 'Slider',
+      hostDefaults: STRETCH,
+      leadingModifiers: FILL_WIDTH
+    }),
+    'range': wrap(Expo.RangeSlider, {
+      displayName: 'Slider',
+      hostDefaults: STRETCH,
+      leadingModifiers: FILL_WIDTH
+    }),
+    'vertical': wrap(Expo.VerticalSlider, {
+      displayName: 'Slider'
+    })
+  },
+  staticsFrom: Object.assign({}, Expo.Slider, Expo.VerticalSlider, Expo.RangeSlider)
 });
 // --- buttons ---------------------------------------------------------------
 export const SplitButtonLayout = wrap(Expo.SplitButtonLayout, {
@@ -144,16 +167,16 @@ export const IconButton = createVariants({
   prop: 'variant',
   defaultVariant: 'standard',
   variants: {
-    standard: wrap(Expo.IconButton, {
+    'standard': wrap(Expo.IconButton, {
       displayName: 'IconButton'
     }),
-    filled: wrap(Expo.FilledIconButton, {
+    'filled': wrap(Expo.FilledIconButton, {
       displayName: 'IconButton'
     }),
-    tonal: wrap(Expo.FilledTonalIconButton, {
+    'tonal': wrap(Expo.FilledTonalIconButton, {
       displayName: 'IconButton'
     }),
-    outlined: wrap(Expo.OutlinedIconButton, {
+    'outlined': wrap(Expo.OutlinedIconButton, {
       displayName: 'IconButton'
     })
   }
@@ -163,70 +186,57 @@ export const FloatingActionButton = createVariants({
   prop: 'size',
   defaultVariant: 'medium',
   variants: {
-    small: wrap(Expo.SmallFloatingActionButton, {
+    'small': wrap(Expo.SmallFloatingActionButton, {
       displayName: 'FloatingActionButton'
     }),
-    medium: wrap(Expo.FloatingActionButton, {
+    'medium': wrap(Expo.FloatingActionButton, {
       displayName: 'FloatingActionButton'
     }),
-    large: wrap(Expo.LargeFloatingActionButton, {
+    'large': wrap(Expo.LargeFloatingActionButton, {
       displayName: 'FloatingActionButton'
     }),
-    extended: wrap(Expo.ExtendedFloatingActionButton, {
+    'extended': wrap(Expo.ExtendedFloatingActionButton, {
       displayName: 'FloatingActionButton'
     })
   },
-  staticsFrom: Expo.ExtendedFloatingActionButton
+  staticsFrom: Object.assign({}, Expo.ExtendedFloatingActionButton)
 });
 // --- progress --------------------------------------------------------------
-export const CircularProgressIndicator = wrap(Expo.CircularProgressIndicator, {
-  displayName: 'CircularProgressIndicator'
-});
-export const CircularWavyProgressIndicator = wrap(Expo.CircularWavyProgressIndicator, {
-  displayName: 'CircularWavyProgressIndicator'
-});
-export const LinearProgressIndicator = wrap(Expo.LinearProgressIndicator, {
-  displayName: 'LinearProgressIndicator',
-  hostDefaults: STRETCH,
-  leadingModifiers: FILL_WIDTH
-});
-export const LinearWavyProgressIndicator = wrap(Expo.LinearWavyProgressIndicator, {
-  displayName: 'LinearWavyProgressIndicator',
-  hostDefaults: STRETCH,
-  leadingModifiers: FILL_WIDTH
+export const ProgressIndicator = createVariants({
+  displayName: 'ProgressIndicator',
+  prop: 'variant',
+  defaultVariant: 'circular',
+  variants: {
+    'circular': wrap(Expo.CircularProgressIndicator, {
+      displayName: 'ProgressIndicator'
+    }),
+    'linear': wrap(Expo.LinearProgressIndicator, {
+      displayName: 'ProgressIndicator',
+      hostDefaults: STRETCH,
+      leadingModifiers: FILL_WIDTH
+    }),
+    'circular-wavy': wrap(Expo.CircularWavyProgressIndicator, {
+      displayName: 'ProgressIndicator'
+    }),
+    'linear-wavy': wrap(Expo.LinearWavyProgressIndicator, {
+      displayName: 'ProgressIndicator',
+      hostDefaults: STRETCH,
+      leadingModifiers: FILL_WIDTH
+    })
+  }
 });
 export const LoadingIndicator = createVariants({
   displayName: 'LoadingIndicator',
   prop: 'variant',
   defaultVariant: 'default',
   variants: {
-    default: wrap(Expo.LoadingIndicator, {
+    'default': wrap(Expo.LoadingIndicator, {
       displayName: 'LoadingIndicator'
     }),
-    contained: wrap(Expo.ContainedLoadingIndicator, {
+    'contained': wrap(Expo.ContainedLoadingIndicator, {
       displayName: 'LoadingIndicator'
     })
   }
-});
-// --- pickers ---------------------------------------------------------------
-export const DateTimePicker = wrap(Expo.DateTimePicker, {
-  displayName: 'DateTimePicker',
-  hostDefaults: STRETCH,
-  leadingModifiers: FILL_WIDTH
-});
-export const DateRangePicker = wrap(Expo.DateRangePicker, {
-  displayName: 'DateRangePicker',
-  hostDefaults: RANGE_PICKER,
-  leadingModifiers: FILL_WIDTH
-});
-export const DatePickerDialog = wrap(Expo.DatePickerDialog, {
-  displayName: 'DatePickerDialog'
-});
-export const DateRangePickerDialog = wrap(Expo.DateRangePickerDialog, {
-  displayName: 'DateRangePickerDialog'
-});
-export const TimePickerDialog = wrap(Expo.TimePickerDialog, {
-  displayName: 'TimePickerDialog'
 });
 // --- layout ----------------------------------------------------------------
 export const Row = wrap(Expo.Row, {
@@ -253,32 +263,47 @@ export const Surface = wrap(Expo.Surface, {
 export const ListItem = wrap(Expo.ListItem, {
   displayName: 'ListItem'
 });
-export const VerticalDivider = wrap(Expo.VerticalDivider, {
-  displayName: 'VerticalDivider'
-});
-export const Badge = wrap(Expo.Badge, {
-  displayName: 'Badge'
-});
-export const BadgedBox = wrap(Expo.BadgedBox, {
-  displayName: 'BadgedBox'
-});
-export const HorizontalDivider = wrap(Expo.HorizontalDivider, {
-  displayName: 'HorizontalDivider',
-  hostDefaults: STRETCH
-});
 export const Card = createVariants({
   displayName: 'Card',
   prop: 'variant',
   defaultVariant: 'filled',
   variants: {
-    filled: wrap(Expo.Card, {
+    'filled': wrap(Expo.Card, {
       displayName: 'Card'
     }),
-    elevated: wrap(Expo.ElevatedCard, {
+    'elevated': wrap(Expo.ElevatedCard, {
       displayName: 'Card'
     }),
-    outlined: wrap(Expo.OutlinedCard, {
+    'outlined': wrap(Expo.OutlinedCard, {
       displayName: 'Card'
+    })
+  }
+});
+export const Badge = createVariants({
+  displayName: 'Badge',
+  prop: 'variant',
+  defaultVariant: 'standard',
+  variants: {
+    'standard': wrap(Expo.Badge, {
+      displayName: 'Badge'
+    }),
+    'anchored': wrap(Expo.BadgedBox, {
+      displayName: 'Badge'
+    })
+  },
+  staticsFrom: Object.assign({}, Expo.BadgedBox)
+});
+export const Divider = createVariants({
+  displayName: 'Divider',
+  prop: 'orientation',
+  defaultVariant: 'horizontal',
+  variants: {
+    'horizontal': wrap(Expo.HorizontalDivider, {
+      displayName: 'Divider',
+      hostDefaults: STRETCH
+    }),
+    'vertical': wrap(Expo.VerticalDivider, {
+      displayName: 'Divider'
     })
   }
 });
@@ -301,89 +326,63 @@ export const LazyRow = wrap(Expo.LazyRow, {
   displayName: 'LazyRow',
   hostDefaults: STRETCH
 });
-export const HorizontalPager = wrap(Expo.HorizontalPager, {
-  displayName: 'HorizontalPager',
-  hostDefaults: STRETCH
-});
-export const HorizontalCenteredHeroCarousel = wrap(Expo.HorizontalCenteredHeroCarousel, {
-  displayName: 'HorizontalCenteredHeroCarousel',
-  hostDefaults: STRETCH
-});
-export const HorizontalMultiBrowseCarousel = wrap(Expo.HorizontalMultiBrowseCarousel, {
-  displayName: 'HorizontalMultiBrowseCarousel',
-  hostDefaults: STRETCH
-});
-export const HorizontalUncontainedCarousel = wrap(Expo.HorizontalUncontainedCarousel, {
-  displayName: 'HorizontalUncontainedCarousel',
-  hostDefaults: STRETCH
-});
 export const PullToRefreshBox = wrap(Expo.PullToRefreshBox, {
   displayName: 'PullToRefreshBox',
   hostDefaults: FILL_PARENT
 });
+export const Carousel = createVariants({
+  displayName: 'Carousel',
+  prop: 'variant',
+  defaultVariant: 'multi-browse',
+  variants: {
+    'multi-browse': wrap(Expo.HorizontalMultiBrowseCarousel, {
+      displayName: 'Carousel',
+      hostDefaults: STRETCH
+    }),
+    'uncontained': wrap(Expo.HorizontalUncontainedCarousel, {
+      displayName: 'Carousel',
+      hostDefaults: STRETCH
+    }),
+    'centered-hero': wrap(Expo.HorizontalCenteredHeroCarousel, {
+      displayName: 'Carousel',
+      hostDefaults: STRETCH
+    })
+  }
+});
 // --- overlays --------------------------------------------------------------
-export const AlertDialog = wrap(Expo.AlertDialog, {
-  displayName: 'AlertDialog'
-});
-export const BasicAlertDialog = wrap(Expo.BasicAlertDialog, {
-  displayName: 'BasicAlertDialog'
-});
-export const ModalBottomSheet = wrap(Expo.ModalBottomSheet, {
-  displayName: 'ModalBottomSheet'
-});
-export const DropdownMenu = wrap(Expo.DropdownMenu, {
-  displayName: 'DropdownMenu',
-  hostStyleProp: 'containerStyle'
-});
-export const DropdownMenuPopup = wrap(Expo.DropdownMenuPopup, {
-  displayName: 'DropdownMenuPopup'
-});
-export const DropdownMenuGroup = wrap(Expo.DropdownMenuGroup, {
-  displayName: 'DropdownMenuGroup'
-});
-export const DropdownMenuItem = wrap(Expo.DropdownMenuItem, {
-  displayName: 'DropdownMenuItem'
-});
-export const SelectableDropdownMenuItem = wrap(Expo.SelectableDropdownMenuItem, {
-  displayName: 'SelectableDropdownMenuItem'
-});
-export const ExposedDropdownMenuBox = wrap(Expo.ExposedDropdownMenuBox, {
-  displayName: 'ExposedDropdownMenuBox'
-});
-export const ExposedDropdownMenu = wrap(Expo.ExposedDropdownMenu, {
-  displayName: 'ExposedDropdownMenu'
-});
-export const Snackbar = wrap(Expo.Snackbar, {
-  displayName: 'Snackbar'
-});
-export const SnackbarHost = wrap(Expo.SnackbarHost, {
-  displayName: 'SnackbarHost'
-});
-export const TooltipBox = wrap(Expo.TooltipBox, {
-  displayName: 'TooltipBox'
+export const AlertDialog = createVariants({
+  displayName: 'AlertDialog',
+  prop: 'variant',
+  defaultVariant: 'structured',
+  variants: {
+    'structured': wrap(Expo.AlertDialog, {
+      displayName: 'AlertDialog'
+    }),
+    'basic': wrap(Expo.BasicAlertDialog, {
+      displayName: 'AlertDialog'
+    })
+  },
+  staticsFrom: Object.assign({}, Expo.AlertDialog)
 });
 // --- bars ------------------------------------------------------------------
 export const TopAppBar = wrap(Expo.TopAppBar, {
   displayName: 'TopAppBar',
   hostDefaults: STRETCH
 });
-export const NavigationBar = wrap(Expo.NavigationBar, {
-  displayName: 'NavigationBar',
-  hostDefaults: STRETCH
-});
-export const SearchBar = wrap(Expo.SearchBar, {
+export const SearchBar = createVariants({
   displayName: 'SearchBar',
-  hostDefaults: STRETCH
-});
-export const DockedSearchBar = wrap(Expo.DockedSearchBar, {
-  displayName: 'DockedSearchBar',
-  hostDefaults: STRETCH
-});
-export const HorizontalFloatingToolbar = wrap(Expo.HorizontalFloatingToolbar, {
-  displayName: 'HorizontalFloatingToolbar',
-  hostDefaults: STRETCH
-});
-export const NavigationBarItem = wrap(Expo.NavigationBarItem, {
-  displayName: 'NavigationBarItem'
+  prop: 'variant',
+  defaultVariant: 'expanding',
+  variants: {
+    'expanding': wrap(Expo.SearchBar, {
+      displayName: 'SearchBar',
+      hostDefaults: STRETCH
+    }),
+    'docked': wrap(Expo.DockedSearchBar, {
+      displayName: 'SearchBar',
+      hostDefaults: STRETCH
+    })
+  },
+  staticsFrom: Object.assign({}, Expo.SearchBar, Expo.DockedSearchBar)
 });
 //# sourceMappingURL=generated.js.map

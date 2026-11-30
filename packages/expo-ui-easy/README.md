@@ -2,9 +2,10 @@
 
 Expo UI's Jetpack Compose components, usable like normal React Native components.
 
-**Rule: Expo UI is the source of truth.** Component names, prop names, prop types and sub-components
-(`Switch.ThumbContent`, `Slider.Thumb`, `AlertDialog.Title`, ...) are exactly Expo's. The only renames are for
-props that React Native already has under another name:
+**Rule: Expo UI is the source of truth.** Prop types and sub-components
+(`Switch.ThumbContent`, `Slider.Thumb`, `AlertDialog.Title`, ...) come directly from Expo. Related Expo components
+are consolidated into typed families. The only prop renames are for props that React Native already has under
+another name:
 
 | You write (RN name) | Expo UI prop | Where |
 | --- | --- | --- |
@@ -12,7 +13,7 @@ props that React Native already has under another name:
 | `disabled` | `enabled` (inverted) | everything that has `enabled` |
 | `onValueChange` | `onCheckedChange` | `Switch`, `Checkbox`, `ToggleButton` family, `SegmentedButton`, `Surface` |
 | `numberOfLines` | `maxLines` | `Text` |
-| `onChangeText` | `onValueChange` | `TextField`, `OutlinedTextField`, `BasicTextField` |
+| `onChangeText` | `onValueChange` | `TextField` |
 | `placeholder`, `secureTextEntry`, `multiline`, `editable` | `TextField.Placeholder` slot, `visualTransformation='password'`, `singleLine` (inverted), `readOnly` (inverted) | `TextField`, `OutlinedTextField` |
 | `style` | layout style of the auto-created `Host` | everything (`containerStyle` on `Text`, whose own `style` is Expo's `TextStyle`) |
 | `testID`, `accessibilityLabel` | `testID` / `semantics` modifiers | everything |
@@ -24,9 +25,10 @@ show up here automatically. An explicit Expo prop always wins over an RN alias (
 ## Variants
 
 Where Expo UI ships one component per look, a family here is one component with a typed prop (`Button variant`,
-`TextField variant`, `Card variant`, `IconButton variant`, `IconToggleButton variant`, `LoadingIndicator variant`,
+`TextField variant`, `Card variant`, `IconButton variant`, `IconToggleButton variant`, `Chip variant`,
+`Slider variant`, `ProgressIndicator variant`, `Badge variant`, `SearchBar variant`, `LoadingIndicator variant`,
 `FloatingActionButton size`). Props that exist on one variant only are accepted only with it, and the old per-variant
-names (`OutlinedButton`, `TextButton`, `OutlinedTextField`, ...) no longer exist.
+names no longer exist.
 
 ```tsx
 <Button onPress={save}>Save</Button>
@@ -37,28 +39,30 @@ names (`OutlinedButton`, `TextButton`, `OutlinedTextField`, ...) no longer exist
 
 ## Components
 
-Everything is imported from one place and keeps Expo's name. Slots are Expo's own statics, e.g.
-`AlertDialog.Title`, `ListItem.HeadlineContent`, `TextField.Label`, `FilterChip.Label`.
+Everything is imported from one place. Related Expo components are consolidated into one typed family. Slots
+remain Expo's own statics, e.g. `AlertDialog.Title`, `ListItem.HeadlineContent`, `TextField.Label`, `Chip.Label`.
 
 - **Buttons**: `Button` (`variant`: `filled` | `tonal` | `outlined` | `elevated` | `text`) with extra
   `startIcon` / `endIcon` (see Icons below); `IconButton` (`variant`: `standard` | `filled` | `tonal` | `outlined`);
   `FloatingActionButton` (`size`: `small` | `medium` | `large` | `extended`); `SplitButtonLayout`.
-- **Selection**: `Switch`, `Checkbox`, `TriStateCheckbox`, `RadioButton`, `ToggleButton`, `IconToggleButton` (`variant`),
-  `SegmentedButton` + `SingleChoiceSegmentedButtonRow` /
-  `MultiChoiceSegmentedButtonRow`, chips (`AssistChip`, `FilterChip`, `InputChip`, `SuggestionChip`), `SyncSwitch`.
-- **Sliders**: `Slider`, `RangeSlider`, `VerticalSlider`.
-- **Text**: `Text` (`variant`: a Material 3 type role), `TextField` (`variant`: `filled` | `outlined`), `BasicTextField`.
-- **Progress**: `CircularProgressIndicator`, `LinearProgressIndicator`, `CircularWavyProgressIndicator`,
-  `LinearWavyProgressIndicator`, `LoadingIndicator` (`variant`: `default` | `contained`).
-- **Layout and containers**: `Row`, `Column`, `Box`, `FlowRow`, `Spacer`, `Surface`, `Card` (`variant`: `filled` | `elevated` | `outlined`), `ListItem`, `HorizontalDivider`, `VerticalDivider`, `Badge`, `BadgedBox`, `Icon`, `Image`,
+- **Selection**: `Switch` (`variant`: `standard` | `sync`), `Checkbox` (`variant`: `standard` | `tri-state`),
+  `RadioButton`, `ToggleButton`, `IconToggleButton`, `SegmentedButton` (`mode`: item, single or multiple),
+  and `Chip` (`assist` | `filter` | `input` | `suggestion`).
+- **Sliders**: `Slider` (`standard` | `range` | `vertical`).
+- **Text**: `Text` (`variant`: a Material 3 type role), `TextField` (`filled` | `outlined` | `basic`).
+- **Progress**: `ProgressIndicator` (`circular` | `linear` | `circular-wavy` | `linear-wavy`),
+  `LoadingIndicator` (`default` | `contained`).
+- **Layout and containers**: `Row`, `Column`, `Box`, `FlowRow`, `Spacer`, `Surface`, `Card` (`variant`: `filled` | `elevated` | `outlined`), `ListItem`, `Divider` (`orientation`: `horizontal` | `vertical`), `Badge` (`standard` | `anchored`), `Icon`, `Image`,
   `AnimatedVisibility`.
-- **Scrollables**: `LazyColumn`, `LazyRow`, `HorizontalPager`, three carousels, `PullToRefreshBox`. They fill
+- **Pickers**: `DateTimePicker` (`type`: `date` | `time` | `date-time` | `range`, optional `dialog`).
+  Android has no combined date-and-time dialog, so that combination is rejected by TypeScript.
+- **Scrollables**: `LazyColumn`, `LazyRow`, `PagerView`, `Carousel` (`multi-browse` | `uncontained` |
+  `centered-hero`), `PullToRefreshBox`. They fill
   their parent by default instead of matching contents (a scrollable needs a bounded size).
-- **Overlays**: `AlertDialog`, `BasicAlertDialog`, `ModalBottomSheet`, `DropdownMenu` (+ item components),
-  `ExposedDropdownMenuBox`, `Snackbar`, `SnackbarHost`, `TooltipBox`, `DatePickerDialog`,
-  `DateRangePickerDialog`, `TimePickerDialog`, `DateTimePicker`, `DateRangePicker`.
-- **Bars**: `TopAppBar`, `NavigationBar` / `NavigationBarItem`, `SearchBar`, `DockedSearchBar`,
-  `HorizontalFloatingToolbar`.
+- **Overlays**: `AlertDialog` (`structured` | `basic`), `BottomSheet`, `Menu` (`dropdown` | `popup` | `exposed`),
+  `Snackbar` (host, queueing and styling in one component), and `Tooltip` (plain/rich slots).
+- **Bars**: `TopAppBar`, `BottomNavigationBar` with `BottomNavigationBar.Item`, `SearchBar`
+  (`expanding` | `docked`), `FloatingToolbar`.
 - **Not wrapped** (re-exported exactly as Expo ships them): hooks and factories (`useNativeState`,
   `useMaterialColors`, `Shape`, `EnterTransition`, ...) and slot parts (`SplitButtonLeadingButton`,
   `SwitchThumbContent`, ...), so their props keep Expo's names (`onClick`, `onCheckedChange`).
@@ -81,7 +85,7 @@ a Host per row):
   keyExtractor={(item) => String(item.id)}      // default: item.key, then item.id, then the index
   ListHeaderComponent={<Text>Header</Text>}     // Compose elements, not React Native views
   ListEmptyComponent={<Text>Nothing here</Text>}
-  ItemSeparatorComponent={<HorizontalDivider />}
+  ItemSeparatorComponent={<Divider />}
   onEndReached={loadMore}                       // fires once per data length
   refreshing={refreshing}
   onRefresh={refresh}                           // enables pull to refresh

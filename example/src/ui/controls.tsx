@@ -8,16 +8,20 @@ export function ActionButton(props: {
   onPress: () => void;
   disabled?: boolean;
   tone?: 'primary' | 'danger' | 'neutral';
+  testID?: string;
+  accessibilityLabel?: string;
   style?: StyleProp<ViewStyle>;
 }): ReactNode {
   const t = useTheme();
-  const { label, onPress, disabled = false, tone = 'primary', style } = props;
+  const { label, onPress, disabled = false, tone = 'primary', style, testID, accessibilityLabel } = props;
   const bg = tone === 'primary' ? t.accent : tone === 'danger' ? t.danger : t.well;
   const fg = tone === 'neutral' ? t.text : t.onAccent;
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ disabled }}
+      testID={testID}
+      accessibilityLabel={accessibilityLabel}
       onPress={onPress}
       disabled={disabled}
       android_ripple={{ color: t.border }}
@@ -35,13 +39,17 @@ export function Chip(props: {
   onPress: () => void;
   style?: StyleProp<ViewStyle>;
   textStyle?: StyleProp<TextStyle>;
+  testID?: string;
+  accessibilityLabel?: string;
 }): ReactNode {
   const t = useTheme();
-  const { label, selected = false, disabled = false, onPress, style, textStyle } = props;
+  const { label, selected = false, disabled = false, onPress, style, textStyle, testID, accessibilityLabel } = props;
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ selected, disabled }}
+      testID={testID}
+      accessibilityLabel={accessibilityLabel}
       onPress={onPress}
       disabled={disabled}
       style={[

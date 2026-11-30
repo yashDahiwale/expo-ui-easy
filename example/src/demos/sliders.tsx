@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Box, RangeSlider, Shapes, Slider, VerticalSlider, background, clip, size } from 'expo-ui-easy';
+import { Box, Shapes, Slider, background, clip, size } from 'expo-ui-easy';
 import { PreviewSection, StateRow } from '../ui';
 
 const fmt = (n: number): string => n.toFixed(2);
@@ -50,6 +50,8 @@ export function SliderDemo() {
       <PreviewSection title="Width" description="`style` sizes the auto-created Host. This slider is 60% wide.">
         <Slider value={continuous} onValueChange={setContinuous} style={{ width: '60%' }} />
       </PreviewSection>
+      <RangeSliderDemo />
+      <VerticalSliderDemo />
     </>
   );
 }
@@ -62,7 +64,7 @@ export function RangeSliderDemo() {
       description="trackRange, startValue, endValue and steps as in Expo; onValueChange receives the range."
       requires={['RangeSliderView']}
       code={`<RangeSlider\n  startValue={range.start}\n  endValue={range.endInclusive}\n  trackRange={{ start: 0, endInclusive: 1 }}\n  onValueChange={setRange}\n/>`}>
-      <RangeSlider startValue={range.start} endValue={range.endInclusive} trackRange={{ start: 0, endInclusive: 1 }} onValueChange={setRange} />
+      <Slider variant="range" startValue={range.start} endValue={range.endInclusive} trackRange={{ start: 0, endInclusive: 1 }} onValueChange={setRange} />
       <StateRow text={`start=${fmt(range.start)} end=${fmt(range.endInclusive)}`} />
     </PreviewSection>
   );
@@ -76,8 +78,8 @@ export function VerticalSliderDemo() {
       title="Vertical"
       description="Same props as Slider plus reverseDirection. It needs a height: give the Host one through `style`."
       requires={['VerticalSliderView']}>
-      <VerticalSlider value={value} onValueChange={setValue} style={{ height: 160, alignSelf: 'flex-start' }} hostProps={host} />
-      <VerticalSlider value={value} onValueChange={setValue} reverseDirection style={{ height: 160, alignSelf: 'flex-start' }} hostProps={host} />
+      <Slider variant="vertical" value={value} onValueChange={setValue} style={{ height: 160, alignSelf: 'flex-start' }} hostProps={host} />
+      <Slider variant="vertical" value={value} onValueChange={setValue} reverseDirection style={{ height: 160, alignSelf: 'flex-start' }} hostProps={host} />
       <StateRow text={`value=${fmt(value)} (the second one is reversed)`} />
     </PreviewSection>
   );

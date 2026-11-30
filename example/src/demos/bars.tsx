@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
-  DockedSearchBar, ExpandedFullScreenSearchBar, HorizontalFloatingToolbar, Host, Icon, IconButton, NavigationBar,
-  NavigationBarItem, SearchBar, Text, TopAppBar,
+  BottomNavigationBar, ExpandedFullScreenSearchBar, FloatingToolbar, Host, Icon, IconButton,
+  SearchBar, Text, TopAppBar,
 } from 'expo-ui-easy';
 import { ICONS } from '../icons';
 import { PreviewSection, StateRow } from '../ui';
@@ -25,18 +25,18 @@ export function TopAppBarDemo() {
   );
 }
 
-export function NavigationBarDemo() {
+export function BottomNavigationBarDemo() {
   const [tab, setTab] = useState(0);
   return (
     <PreviewSection title="Destinations" description="`selected` and `onPress` on each item; slots Icon, SelectedIcon and Label.">
-      <NavigationBar>
+      <BottomNavigationBar>
         {TABS.map((label, i) => (
-          <NavigationBarItem key={label} selected={tab === i} onPress={() => setTab(i)}>
-            <NavigationBarItem.Icon><Icon source={TAB_ICONS[i] ?? ICONS.star} size={24} /></NavigationBarItem.Icon>
-            <NavigationBarItem.Label><Text>{label}</Text></NavigationBarItem.Label>
-          </NavigationBarItem>
+          <BottomNavigationBar.Item key={label} selected={tab === i} onPress={() => setTab(i)}>
+            <BottomNavigationBar.Item.Icon><Icon source={TAB_ICONS[i] ?? ICONS.star} size={24} /></BottomNavigationBar.Item.Icon>
+            <BottomNavigationBar.Item.Label><Text>{label}</Text></BottomNavigationBar.Item.Label>
+          </BottomNavigationBar.Item>
         ))}
-      </NavigationBar>
+      </BottomNavigationBar>
       <StateRow text={`tab=${TABS[tab] ?? '?'}`} />
     </PreviewSection>
   );
@@ -45,18 +45,21 @@ export function NavigationBarDemo() {
 export function SearchBarDemo() {
   const [searched, setSearched] = useState('-');
   return (
-    <PreviewSection
-      title="Collapsed bar with expanded view"
-      description="Submit a search on the keyboard. ExpandedFullScreenSearchBar holds the content shown while the bar is expanded."
-      requires={['SearchBarView']}>
-      <SearchBar onSearch={setSearched}>
-        <SearchBar.Placeholder><Text>Search fruits</Text></SearchBar.Placeholder>
-        <ExpandedFullScreenSearchBar>
-          <Text>Suggestions would go here</Text>
-        </ExpandedFullScreenSearchBar>
-      </SearchBar>
-      <StateRow text={`onSearch="${searched}"`} />
-    </PreviewSection>
+    <>
+      <PreviewSection
+        title="Collapsed bar with expanded view"
+        description="Submit a search on the keyboard. ExpandedFullScreenSearchBar holds the content shown while the bar is expanded."
+        requires={['SearchBarView']}>
+        <SearchBar onSearch={setSearched}>
+          <SearchBar.Placeholder><Text>Search fruits</Text></SearchBar.Placeholder>
+          <ExpandedFullScreenSearchBar>
+            <Text>Suggestions would go here</Text>
+          </ExpandedFullScreenSearchBar>
+        </SearchBar>
+        <StateRow text={`onSearch="${searched}"`} />
+      </PreviewSection>
+      <DockedSearchBarDemo />
+    </>
   );
 }
 
@@ -64,16 +67,16 @@ export function DockedSearchBarDemo() {
   const [query, setQuery] = useState('');
   return (
     <PreviewSection title="Docked" description="onQueryChange fires while typing.">
-      <DockedSearchBar onQueryChange={setQuery}>
-        <DockedSearchBar.Placeholder><Text>Search</Text></DockedSearchBar.Placeholder>
-        <DockedSearchBar.LeadingIcon><Icon source={ICONS.star} size={24} /></DockedSearchBar.LeadingIcon>
-      </DockedSearchBar>
+      <SearchBar variant="docked" onQueryChange={setQuery}>
+        <SearchBar.Placeholder><Text>Search</Text></SearchBar.Placeholder>
+        <SearchBar.LeadingIcon><Icon source={ICONS.star} size={24} /></SearchBar.LeadingIcon>
+      </SearchBar>
       <StateRow text={`query="${query}"`} />
     </PreviewSection>
   );
 }
 
-export function HorizontalFloatingToolbarDemo() {
+export function FloatingToolbarDemo() {
   const [taps, setTaps] = useState(0);
   return (
     <PreviewSection
@@ -81,13 +84,13 @@ export function HorizontalFloatingToolbarDemo() {
       description="`variant` is 'standard' or 'vibrant', with a trailing floating action button (onPress)."
       requires={['HorizontalFloatingToolbarView']}>
       <Host matchContents>
-        <HorizontalFloatingToolbar variant="vibrant">
+        <FloatingToolbar variant="vibrant">
           <IconButton><Icon source={ICONS.star} size={24} /></IconButton>
           <IconButton><Icon source={ICONS.favorite} size={24} /></IconButton>
-          <HorizontalFloatingToolbar.FloatingActionButton onPress={() => setTaps((n) => n + 1)}>
+          <FloatingToolbar.FloatingActionButton onPress={() => setTaps((n) => n + 1)}>
             <Icon source={ICONS.add} size={24} />
-          </HorizontalFloatingToolbar.FloatingActionButton>
-        </HorizontalFloatingToolbar>
+          </FloatingToolbar.FloatingActionButton>
+        </FloatingToolbar>
       </Host>
       <StateRow text={`fab taps=${taps}`} />
     </PreviewSection>

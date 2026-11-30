@@ -11,26 +11,47 @@
     {
       "name": "Switch",
       "category": "selection",
-      "kind": "wrapped",
-      "rename": {
-        "onValueChange": "onCheckedChange"
+      "kind": "variants",
+      "staticsFrom": "Switch",
+      "variants": {
+        "prop": "variant",
+        "default": "standard",
+        "map": {
+          "standard": "Switch",
+          "sync": "SyncSwitch"
+        },
+        "options": {
+          "standard": {
+            "rename": {
+              "onValueChange": "onCheckedChange"
+            }
+          }
+        }
       }
     },
     {
       "name": "Checkbox",
       "category": "selection",
-      "kind": "wrapped",
-      "rename": {
-        "onValueChange": "onCheckedChange"
+      "kind": "variants",
+      "composite": true,
+      "variants": {
+        "prop": "variant",
+        "default": "standard",
+        "map": {
+          "standard": "Checkbox",
+          "tri-state": "TriStateCheckbox"
+        },
+        "options": {
+          "standard": {
+            "rename": {
+              "onValueChange": "onCheckedChange"
+            }
+          }
+        }
       }
     },
     {
       "name": "RadioButton",
-      "category": "selection",
-      "kind": "wrapped"
-    },
-    {
-      "name": "TriStateCheckbox",
       "category": "selection",
       "kind": "wrapped"
     },
@@ -62,73 +83,79 @@
     {
       "name": "SegmentedButton",
       "category": "selection",
-      "kind": "wrapped",
-      "rename": {
-        "onValueChange": "onCheckedChange"
+      "kind": "variants",
+      "composite": true,
+      "staticsFrom": "SegmentedButton",
+      "variants": {
+        "prop": "mode",
+        "default": "item",
+        "map": {
+          "item": "SegmentedButton",
+          "single": "SingleChoiceSegmentedButtonRow",
+          "multiple": "MultiChoiceSegmentedButtonRow"
+        },
+        "options": {
+          "item": {
+            "rename": {
+              "onValueChange": "onCheckedChange"
+            }
+          }
+        }
       }
     },
     {
-      "name": "SingleChoiceSegmentedButtonRow",
+      "name": "Chip",
       "category": "selection",
-      "kind": "wrapped"
-    },
-    {
-      "name": "MultiChoiceSegmentedButtonRow",
-      "category": "selection",
-      "kind": "wrapped"
-    },
-    {
-      "name": "SyncSwitch",
-      "category": "selection",
-      "kind": "wrapped"
-    },
-    {
-      "name": "AssistChip",
-      "category": "selection",
-      "kind": "wrapped"
-    },
-    {
-      "name": "FilterChip",
-      "category": "selection",
-      "kind": "wrapped"
-    },
-    {
-      "name": "InputChip",
-      "category": "selection",
-      "kind": "wrapped"
-    },
-    {
-      "name": "SuggestionChip",
-      "category": "selection",
-      "kind": "wrapped"
+      "kind": "variants",
+      "composite": true,
+      "staticsFrom": [
+        "AssistChip",
+        "FilterChip",
+        "InputChip",
+        "SuggestionChip"
+      ],
+      "variants": {
+        "prop": "variant",
+        "default": "assist",
+        "map": {
+          "assist": "AssistChip",
+          "filter": "FilterChip",
+          "input": "InputChip",
+          "suggestion": "SuggestionChip"
+        }
+      }
     },
     {
       "name": "Slider",
       "category": "sliders",
-      "kind": "wrapped",
-      "hostPreset": "stretchFill"
-    },
-    {
-      "name": "RangeSlider",
-      "category": "sliders",
-      "kind": "wrapped",
-      "hostPreset": "stretchFill",
+      "kind": "variants",
+      "composite": true,
+      "staticsFrom": [
+        "Slider",
+        "VerticalSlider",
+        "RangeSlider"
+      ],
       "since": "58.0.28",
       "requiresViews": [
-        "RangeSliderView"
-      ]
-    },
-    {
-      "name": "VerticalSlider",
-      "category": "sliders",
-      "kind": "wrapped"
-    },
-    {
-      "name": "BasicTextField",
-      "category": "text",
-      "kind": "wrapped",
-      "rename": {
-        "onChangeText": "onValueChange"
+        "RangeSliderView",
+        "VerticalSliderView"
+      ],
+      "variants": {
+        "prop": "variant",
+        "default": "standard",
+        "map": {
+          "standard": "Slider",
+          "range": "RangeSlider",
+          "vertical": "VerticalSlider"
+        },
+        "options": {
+          "standard": {
+            "hostPreset": "stretchFill"
+          },
+          "range": {
+            "hostPreset": "stretchFill"
+          }
+        }
       }
     },
     {
@@ -174,14 +201,28 @@
       ]
     },
     {
-      "name": "CircularProgressIndicator",
+      "name": "ProgressIndicator",
       "category": "progress",
-      "kind": "wrapped"
-    },
-    {
-      "name": "CircularWavyProgressIndicator",
-      "category": "progress",
-      "kind": "wrapped"
+      "kind": "variants",
+      "composite": true,
+      "variants": {
+        "prop": "variant",
+        "default": "circular",
+        "map": {
+          "circular": "CircularProgressIndicator",
+          "linear": "LinearProgressIndicator",
+          "circular-wavy": "CircularWavyProgressIndicator",
+          "linear-wavy": "LinearWavyProgressIndicator"
+        },
+        "options": {
+          "linear": {
+            "hostPreset": "stretchFill"
+          },
+          "linear-wavy": {
+            "hostPreset": "stretchFill"
+          }
+        }
+      }
     },
     {
       "name": "LoadingIndicator",
@@ -197,43 +238,22 @@
       }
     },
     {
-      "name": "LinearProgressIndicator",
-      "category": "progress",
-      "kind": "wrapped",
-      "hostPreset": "stretchFill"
-    },
-    {
-      "name": "LinearWavyProgressIndicator",
-      "category": "progress",
-      "kind": "wrapped",
-      "hostPreset": "stretchFill"
-    },
-    {
       "name": "DateTimePicker",
       "category": "pickers",
-      "kind": "wrapped",
-      "hostPreset": "stretchFill"
-    },
-    {
-      "name": "DateRangePicker",
-      "category": "pickers",
-      "kind": "wrapped",
-      "hostPreset": "rangePicker"
-    },
-    {
-      "name": "DatePickerDialog",
-      "category": "pickers",
-      "kind": "wrapped"
-    },
-    {
-      "name": "DateRangePickerDialog",
-      "category": "pickers",
-      "kind": "wrapped"
-    },
-    {
-      "name": "TimePickerDialog",
-      "category": "pickers",
-      "kind": "wrapped"
+      "kind": "custom",
+      "file": "src/android/components/pickers.tsx",
+      "composite": true,
+      "variants": {
+        "prop": "type",
+        "default": "date",
+        "map": {
+          "date": "DateTimePicker",
+          "range": "DateRangePicker",
+          "date-dialog": "DatePickerDialog",
+          "range-dialog": "DateRangePickerDialog",
+          "time-dialog": "TimePickerDialog"
+        }
+      }
     },
     {
       "name": "Row",
@@ -288,25 +308,38 @@
       "kind": "wrapped"
     },
     {
-      "name": "VerticalDivider",
-      "category": "layout",
-      "kind": "wrapped"
-    },
-    {
       "name": "Badge",
       "category": "layout",
-      "kind": "wrapped"
+      "kind": "variants",
+      "composite": true,
+      "staticsFrom": "BadgedBox",
+      "variants": {
+        "prop": "variant",
+        "default": "standard",
+        "map": {
+          "standard": "Badge",
+          "anchored": "BadgedBox"
+        }
+      }
     },
     {
-      "name": "BadgedBox",
+      "name": "Divider",
       "category": "layout",
-      "kind": "wrapped"
-    },
-    {
-      "name": "HorizontalDivider",
-      "category": "layout",
-      "kind": "wrapped",
-      "hostPreset": "stretch"
+      "kind": "variants",
+      "composite": true,
+      "variants": {
+        "prop": "orientation",
+        "default": "horizontal",
+        "map": {
+          "horizontal": "HorizontalDivider",
+          "vertical": "VerticalDivider"
+        },
+        "options": {
+          "horizontal": {
+            "hostPreset": "stretch"
+          }
+        }
+      }
     },
     {
       "name": "Icon",
@@ -336,28 +369,34 @@
       "hostPreset": "stretch"
     },
     {
-      "name": "HorizontalPager",
+      "name": "PagerView",
       "category": "scrollables",
-      "kind": "wrapped",
-      "hostPreset": "stretch"
+      "kind": "custom",
+      "file": "src/android/components/scrollables.tsx",
+      "composite": true,
+      "variants": {
+        "prop": "orientation",
+        "default": "horizontal",
+        "map": {
+          "horizontal": "HorizontalPager"
+        }
+      }
     },
     {
-      "name": "HorizontalCenteredHeroCarousel",
+      "name": "Carousel",
       "category": "scrollables",
-      "kind": "wrapped",
-      "hostPreset": "stretch"
-    },
-    {
-      "name": "HorizontalMultiBrowseCarousel",
-      "category": "scrollables",
-      "kind": "wrapped",
-      "hostPreset": "stretch"
-    },
-    {
-      "name": "HorizontalUncontainedCarousel",
-      "category": "scrollables",
-      "kind": "wrapped",
-      "hostPreset": "stretch"
+      "kind": "variants",
+      "composite": true,
+      "hostPreset": "stretch",
+      "variants": {
+        "prop": "variant",
+        "default": "multi-browse",
+        "map": {
+          "multi-browse": "HorizontalMultiBrowseCarousel",
+          "uncontained": "HorizontalUncontainedCarousel",
+          "centered-hero": "HorizontalCenteredHeroCarousel"
+        }
+      }
     },
     {
       "name": "PullToRefreshBox",
@@ -368,79 +407,87 @@
     {
       "name": "AlertDialog",
       "category": "overlays",
-      "kind": "wrapped"
+      "kind": "variants",
+      "composite": true,
+      "staticsFrom": "AlertDialog",
+      "variants": {
+        "prop": "variant",
+        "default": "structured",
+        "map": {
+          "structured": "AlertDialog",
+          "basic": "BasicAlertDialog"
+        }
+      }
     },
     {
-      "name": "BasicAlertDialog",
+      "name": "BottomSheet",
       "category": "overlays",
-      "kind": "wrapped"
+      "kind": "custom",
+      "file": "src/android/components/overlays.tsx",
+      "composite": true,
+      "staticsFrom": "ModalBottomSheet",
+      "variants": {
+        "prop": "presentation",
+        "default": "modal",
+        "map": {
+          "modal": "ModalBottomSheet"
+        }
+      }
     },
     {
-      "name": "ModalBottomSheet",
+      "name": "Menu",
       "category": "overlays",
-      "kind": "wrapped",
-      "explicitType": true
-    },
-    {
-      "name": "DropdownMenu",
-      "category": "overlays",
-      "kind": "wrapped",
-      "hostStyleProp": "containerStyle"
-    },
-    {
-      "name": "DropdownMenuPopup",
-      "category": "overlays",
-      "kind": "wrapped",
+      "kind": "custom",
+      "file": "src/android/components/menus.tsx",
+      "composite": true,
       "requiresViews": [
-        "DropdownMenuPopupView"
-      ]
-    },
-    {
-      "name": "DropdownMenuGroup",
-      "category": "overlays",
-      "kind": "wrapped",
-      "requiresViews": [
-        "DropdownMenuGroupView"
-      ]
-    },
-    {
-      "name": "DropdownMenuItem",
-      "category": "overlays",
-      "kind": "wrapped"
-    },
-    {
-      "name": "SelectableDropdownMenuItem",
-      "category": "overlays",
-      "kind": "wrapped",
-      "since": "58.0.26",
-      "requiresViews": [
+        "DropdownMenuPopupView",
+        "DropdownMenuGroupView",
         "SelectableDropdownMenuItemView"
-      ]
-    },
-    {
-      "name": "ExposedDropdownMenuBox",
-      "category": "overlays",
-      "kind": "wrapped"
-    },
-    {
-      "name": "ExposedDropdownMenu",
-      "category": "overlays",
-      "kind": "wrapped"
+      ],
+      "since": "58.0.26",
+      "variants": {
+        "prop": "variant",
+        "default": "dropdown",
+        "map": {
+          "dropdown": "DropdownMenu",
+          "popup": "DropdownMenuPopup",
+          "group": "DropdownMenuGroup",
+          "item": "DropdownMenuItem",
+          "selectable-item": "SelectableDropdownMenuItem",
+          "exposed": "ExposedDropdownMenuBox",
+          "exposed-content": "ExposedDropdownMenu"
+        }
+      }
     },
     {
       "name": "Snackbar",
       "category": "overlays",
-      "kind": "wrapped"
+      "kind": "custom",
+      "file": "src/android/components/overlays.tsx",
+      "composite": true,
+      "variants": {
+        "prop": "presentation",
+        "default": "host",
+        "map": {
+          "host": "SnackbarHost",
+          "body": "Snackbar"
+        }
+      }
     },
     {
-      "name": "SnackbarHost",
+      "name": "Tooltip",
       "category": "overlays",
-      "kind": "wrapped"
-    },
-    {
-      "name": "TooltipBox",
-      "category": "overlays",
-      "kind": "wrapped"
+      "kind": "custom",
+      "file": "src/android/components/overlays.tsx",
+      "composite": true,
+      "variants": {
+        "prop": "variant",
+        "default": "standard",
+        "map": {
+          "standard": "TooltipBox"
+        }
+      }
     },
     {
       "name": "TopAppBar",
@@ -453,33 +500,53 @@
       ]
     },
     {
-      "name": "NavigationBar",
+      "name": "BottomNavigationBar",
       "category": "bars",
-      "kind": "wrapped",
-      "hostPreset": "stretch"
+      "kind": "custom",
+      "file": "src/android/components/bars.tsx",
+      "composite": true,
+      "staticsFrom": "NavigationBarItem",
+      "variants": {
+        "prop": "variant",
+        "default": "standard",
+        "map": {
+          "standard": "NavigationBar",
+          "item": "NavigationBarItem"
+        }
+      }
     },
     {
       "name": "SearchBar",
       "category": "bars",
-      "kind": "wrapped",
-      "hostPreset": "stretch"
+      "kind": "variants",
+      "composite": true,
+      "hostPreset": "stretch",
+      "staticsFrom": [
+        "SearchBar",
+        "DockedSearchBar"
+      ],
+      "variants": {
+        "prop": "variant",
+        "default": "expanding",
+        "map": {
+          "expanding": "SearchBar",
+          "docked": "DockedSearchBar"
+        }
+      }
     },
     {
-      "name": "DockedSearchBar",
+      "name": "FloatingToolbar",
       "category": "bars",
-      "kind": "wrapped",
-      "hostPreset": "stretch"
-    },
-    {
-      "name": "HorizontalFloatingToolbar",
-      "category": "bars",
-      "kind": "wrapped",
-      "hostPreset": "stretch"
-    },
-    {
-      "name": "NavigationBarItem",
-      "category": "bars",
-      "kind": "wrapped"
+      "kind": "custom",
+      "file": "src/android/components/bars.tsx",
+      "composite": true,
+      "variants": {
+        "prop": "variant",
+        "default": "standard",
+        "map": {
+          "standard": "HorizontalFloatingToolbar"
+        }
+      }
     },
     {
       "name": "Button",
@@ -508,7 +575,8 @@
         "default": "filled",
         "map": {
           "filled": "TextField",
-          "outlined": "OutlinedTextField"
+          "outlined": "OutlinedTextField",
+          "basic": "BasicTextField"
         }
       }
     },

@@ -10,6 +10,11 @@ export { HostDebugOverlay, useHostStats } from "./host/HostDebugOverlay.js";
 export { getHostStats } from "./internal/host-stats.js";
 // Hand-written components. Families that differ only in look take a `variant` prop (`size` for FABs).
 export { Button } from "./components/buttons.js";
+export { BottomNavigationBar, FloatingToolbar } from "./components/bars.js";
+export { Menu } from "./components/menus.js";
+export { BottomSheet, Snackbar, Tooltip } from "./components/overlays.js";
+export { DateTimePicker } from "./components/pickers.js";
+export { PagerView } from "./components/scrollables.js";
 export { TextField } from "./components/inputs.js";
 export { Text } from "./components/text.js";
 // Everything else (Expo names and props; RN names only where both worlds share a prop)

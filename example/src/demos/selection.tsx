@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
-  Box, Checkbox, Column, Host, Icon, IconToggleButton, MultiChoiceSegmentedButtonRow, RadioButton, Row,
-  SegmentedButton, Shapes, SingleChoiceSegmentedButtonRow, Switch, SyncSwitch, Text, ToggleButton, TriStateCheckbox,
+  Box, Checkbox, Column, Host, Icon, IconToggleButton, RadioButton, Row,
+  SegmentedButton, Shapes, Switch, Text, ToggleButton,
   background, clip, size, useNativeState,
 } from 'expo-ui-easy';
 import { ICONS } from '../icons';
@@ -82,6 +82,7 @@ export function SwitchDemo() {
         </Host>
         <StateRow text={`wifi=${String(a)} bluetooth=${String(b)} location=${String(c)}`} />
       </PreviewSection>
+      <SyncSwitchDemo />
     </>
   );
 }
@@ -120,6 +121,7 @@ export function CheckboxDemo() {
         </Host>
         <StateRow text={`checked=${items.filter(Boolean).length}/${items.length}`} />
       </PreviewSection>
+      <TriStateCheckboxDemo />
     </>
   );
 }
@@ -132,14 +134,14 @@ export function TriStateCheckboxDemo() {
   return (
     <>
       <PreviewSection title="Cycling through the states" description="state is 'on', 'off' or 'indeterminate'. A tap cycles through them.">
-        <TriStateCheckbox state={tri} onPress={() => setTri((s) => (s === 'on' ? 'off' : s === 'off' ? 'indeterminate' : 'on'))} />
+        <Checkbox variant="tri-state" state={tri} onPress={() => setTri((s) => (s === 'on' ? 'off' : s === 'off' ? 'indeterminate' : 'on'))} />
         <StateRow text={`state=${tri}`} />
       </PreviewSection>
       <PreviewSection title="Parent of a list" description="The parent is indeterminate while only some children are checked.">
         <Host matchContents>
           <Column verticalArrangement={{ spacedBy: 4 }}>
             <Row verticalAlignment="center">
-              <TriStateCheckbox state={all ? 'on' : none ? 'off' : 'indeterminate'} onPress={() => setChildren(children.map(() => !all))} />
+              <Checkbox variant="tri-state" state={all ? 'on' : none ? 'off' : 'indeterminate'} onPress={() => setChildren(children.map(() => !all))} />
               <Text>Select all</Text>
             </Row>
             {children.map((checked, index) => (
@@ -235,25 +237,25 @@ export function SegmentedButtonDemo() {
     <>
       <PreviewSection title="Single choice" description="SingleChoiceSegmentedButtonRow with `selected` and `onPress` on each segment.">
         <Host matchContents>
-          <SingleChoiceSegmentedButtonRow>
+          <SegmentedButton mode="single">
             {SIZES.map((label, i) => (
               <SegmentedButton key={label} selected={selected === i} onPress={() => setSelected(i)}>
                 <SegmentedButton.Label><Text>{label}</Text></SegmentedButton.Label>
               </SegmentedButton>
             ))}
-          </SingleChoiceSegmentedButtonRow>
+          </SegmentedButton>
         </Host>
         <StateRow text={`size=${SIZES[selected] ?? '?'}`} />
       </PreviewSection>
       <PreviewSection title="Multiple choice" description="MultiChoiceSegmentedButtonRow with `checked` and `onValueChange` (Expo: onCheckedChange).">
         <Host matchContents>
-          <MultiChoiceSegmentedButtonRow>
+          <SegmentedButton mode="multiple">
             {FORMATS.map((label, i) => (
               <SegmentedButton key={label} checked={formats[i] ?? false} onValueChange={(v) => setFormats((prev) => prev.map((x, j) => (j === i ? v : x)))}>
                 <SegmentedButton.Label><Text>{label}</Text></SegmentedButton.Label>
               </SegmentedButton>
             ))}
-          </MultiChoiceSegmentedButtonRow>
+          </SegmentedButton>
         </Host>
         <StateRow text={`formats=${onOff(formats)}`} />
       </PreviewSection>
@@ -269,7 +271,7 @@ export function SyncSwitchDemo() {
       title="Native state"
       description="Its state is a native ObservableState (isOn), toggled on the UI thread without a JS round trip. Read it from JS with isOn.value."
       requires={['SyncSwitchView']}>
-      <SyncSwitch isOn={isOn} />
+      <Switch variant="sync" isOn={isOn} />
       <ActionButton label="Read isOn.value" tone="neutral" onPress={() => setRead(`isOn=${String(isOn.value)}`)} />
       <StateRow text={read} />
     </PreviewSection>

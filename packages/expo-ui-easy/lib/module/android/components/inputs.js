@@ -51,8 +51,8 @@ function createTextField(Native, displayName) {
 }
 
 /**
- * One text field, two Material3 looks: `filled` (default, Expo's `TextField`) or `outlined` (`OutlinedTextField`).
- * The slots (`TextField.Label`, `.LeadingIcon`, `.SupportingText`, ...) are Expo's and work with both.
+ * One text field with three forms: `filled` (default), `outlined`, or the undecorated `basic`.
+ * Expo's Material and basic-text slots are all exposed from the same component.
  */
 export const TextField = createVariants({
   displayName: 'TextField',
@@ -60,8 +60,9 @@ export const TextField = createVariants({
   defaultVariant: 'filled',
   variants: {
     filled: createTextField(Expo.TextField, 'TextField'),
-    outlined: createTextField(Expo.OutlinedTextField, 'TextField')
+    outlined: createTextField(Expo.OutlinedTextField, 'TextField'),
+    basic: createTextField(Expo.BasicTextField, 'TextField')
   },
-  staticsFrom: Expo.TextField
+  staticsFrom: Object.assign({}, Expo.TextField, Expo.BasicTextField)
 });
 //# sourceMappingURL=inputs.js.map

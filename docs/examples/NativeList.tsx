@@ -1,4 +1,4 @@
-import { HorizontalDivider, ListItem, NativeList, Text } from 'expo-ui-easy';
+import { Divider, ListItem, NativeList, Text } from 'expo-ui-easy';
 
 const rows = Array.from({ length: 1000 }, (_, i) => ({ id: i, title: `Row ${i}` }));
 
@@ -14,7 +14,7 @@ export function Example() {
           </ListItem.HeadlineContent>
         </ListItem>
       )}
-      ItemSeparatorComponent={<HorizontalDivider />}
+      ItemSeparatorComponent={<Divider />}
       onEndReached={() => console.log('load more')}
     />
   );

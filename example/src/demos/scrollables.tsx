@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
+import type { PagerViewHandle } from 'expo-ui-easy';
 import {
-  Box, HorizontalCenteredHeroCarousel, HorizontalMultiBrowseCarousel, HorizontalPager, HorizontalUncontainedCarousel,
+  Box, Carousel, PagerView,
   Host, LazyColumn, LazyRow, ListItem, PullToRefreshBox, Shapes, Text,
   background, clip, fillMaxWidth, height, paddingAll, width,
 } from 'expo-ui-easy';
@@ -58,34 +59,59 @@ export function LazyRowDemo() {
 
 export function HorizontalPagerDemo() {
   const [page, setPage] = useState(0);
+  const [settled, setSettled] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const [interaction, setInteraction] = useState('-');
+  const [offset, setOffset] = useState(0);
+  const pager = useRef<PagerViewHandle>(null);
   return (
-    <PreviewSection title="Swipeable pages" description="The readout follows onCurrentPageChange.">
-      <HorizontalPager onCurrentPageChange={setPage} pageSpacing={12} contentPadding={16}>
+    <PreviewSection title="Swipeable pages" description="Includes page, settled, scroll, drag and imperative navigation APIs.">
+      <PagerView
+        ref={pager}
+        initialPage={1}
+        onCurrentPageChange={setPage}
+        onSettledPageChange={setSettled}
+        onPageScroll={(_, pageOffset) => setOffset(pageOffset)}
+        onScrollInProgressChange={setDragging}
+        onDragInteraction={setInteraction}
+        pageSpacing={12}
+        contentPadding={{ start: 16, end: 16 }}
+        beyondViewportPageCount={1}
+        userScrollEnabled
+        reverseLayout={false}
+        modifiers={[fillMaxWidth(), height(140)]}>
         {COLORS.slice(0, 4).map((_, i) => (
           <Swatch key={i} index={i} h={120} />
         ))}
-      </HorizontalPager>
-      <StateRow text={`page=${page}`} />
+      </PagerView>
+      <ActionButton label="Previous" tone="neutral" onPress={() => void pager.current?.animateScrollToPage(Math.max(0, page - 1))} />
+      <ActionButton label="Next" tone="neutral" onPress={() => void pager.current?.animateScrollToPage(Math.min(3, page + 1))} />
+      <ActionButton label="Jump first" tone="neutral" onPress={() => void pager.current?.scrollToPage(0)} />
+      <StateRow text={`page=${page} settled=${settled} scrolling=${String(dragging)} drag=${interaction} offset=${offset.toFixed(2)}`} />
     </PreviewSection>
   );
 }
 
-export function HorizontalMultiBrowseCarouselDemo() {
+export function CarouselDemo() {
   return (
-    <PreviewSection title="Multi-browse" description="Several items at once, varying in size.">
-      <HorizontalMultiBrowseCarousel preferredItemWidth={160} itemSpacing={8} contentPadding={16}>
-        {COLORS.map((_, i) => <Swatch key={i} index={i} h={120} />)}
-      </HorizontalMultiBrowseCarousel>
-    </PreviewSection>
+    <>
+      <PreviewSection title="Multi-browse" description="Several items at once, varying in size.">
+        <Carousel variant="multi-browse" preferredItemWidth={160} itemSpacing={8} contentPadding={16} flingBehavior="singleAdvance">
+          {COLORS.map((_, i) => <Swatch key={i} index={i} h={120} />)}
+        </Carousel>
+      </PreviewSection>
+      <HorizontalUncontainedCarouselDemo />
+      <HorizontalCenteredHeroCarouselDemo />
+    </>
   );
 }
 
 export function HorizontalUncontainedCarouselDemo() {
   return (
-    <PreviewSection title="Uncontained" description="Uniform items that scroll freely.">
-      <HorizontalUncontainedCarousel itemWidth={120} itemSpacing={8} contentPadding={16}>
+    <PreviewSection title="Uncontained" description="Uniform items that scroll freely with noSnap.">
+      <Carousel variant="uncontained" itemWidth={120} itemSpacing={8} contentPadding={16} flingBehavior="noSnap">
         {COLORS.map((_, i) => <Swatch key={i} index={i} h={100} />)}
-      </HorizontalUncontainedCarousel>
+      </Carousel>
     </PreviewSection>
   );
 }
@@ -93,9 +119,9 @@ export function HorizontalUncontainedCarouselDemo() {
 export function HorizontalCenteredHeroCarouselDemo() {
   return (
     <PreviewSection title="Centered hero" description="One large item in the middle, smaller ones on the sides.">
-      <HorizontalCenteredHeroCarousel itemSpacing={8} contentPadding={16}>
+      <Carousel variant="centered-hero" itemSpacing={8} contentPadding={16} preferredItemWidth={180} minSmallItemWidth={40} maxSmallItemWidth={80}>
         {COLORS.map((_, i) => <Swatch key={i} index={i} h={140} />)}
-      </HorizontalCenteredHeroCarousel>
+      </Carousel>
     </PreviewSection>
   );
 }

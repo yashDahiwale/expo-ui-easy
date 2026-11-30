@@ -4,7 +4,7 @@ description: "A FlatList-style list rendered by one Compose Host and a recycling
 ---
 
 `NativeList` gives you a FlatList-shaped API on top of the fastest layout we measured: **one** `Host` containing Expo's
-recycling `LazyColumn`. The full props are on the [NativeList component page](/docs/components/scrollables/native-list).
+recycling `LazyColumn`. The full props are on the [NativeList component page](/docs/components/native-list).
 
 ```tsx
 <NativeList
@@ -13,7 +13,7 @@ recycling `LazyColumn`. The full props are on the [NativeList component page](/d
   keyExtractor={(item) => String(item.id)}
   ListHeaderComponent={<Text>Header</Text>}
   ListEmptyComponent={<Text>Nothing here</Text>}
-  ItemSeparatorComponent={<HorizontalDivider />}
+  ItemSeparatorComponent={<Divider />}
   onEndReached={loadMore}
   refreshing={refreshing}
   onRefresh={refresh}

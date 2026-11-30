@@ -17,16 +17,17 @@ interface TextInputAliases {
     /** `false` makes the field read-only (Expo: `readOnly`). */
     editable?: boolean;
 }
-type ExpoTextField = typeof Expo.TextField | typeof Expo.OutlinedTextField;
+type ExpoTextField = typeof Expo.TextField | typeof Expo.OutlinedTextField | typeof Expo.BasicTextField;
 type BaseTextFieldProps<C extends ExpoTextField> = Omit<NativeProps<ComponentProps<C>, typeof TEXT_FIELD_RENAME>, 'onChangeText'> & TextInputAliases;
 /**
- * One text field, two Material3 looks: `filled` (default, Expo's `TextField`) or `outlined` (`OutlinedTextField`).
- * The slots (`TextField.Label`, `.LeadingIcon`, `.SupportingText`, ...) are Expo's and work with both.
+ * One text field with three forms: `filled` (default), `outlined`, or the undecorated `basic`.
+ * Expo's Material and basic-text slots are all exposed from the same component.
  */
 export declare const TextField: import("../internal/variants.js").VariantComponent<"variant", "filled", {
     readonly filled: MemoExoticComponent<FC<BaseTextFieldProps<typeof Expo.TextField>>>;
     readonly outlined: MemoExoticComponent<FC<BaseTextFieldProps<typeof Expo.OutlinedTextField>>>;
-}, import("../internal/statics.js").Statics<typeof Expo.TextField>>;
+    readonly basic: MemoExoticComponent<FC<BaseTextFieldProps<typeof Expo.BasicTextField>>>;
+}, import("../internal/statics.js").Statics<typeof Expo.TextField & typeof Expo.BasicTextField>>;
 export type TextFieldProps = ComponentProps<typeof TextField>;
 export {};
 //# sourceMappingURL=inputs.d.ts.map

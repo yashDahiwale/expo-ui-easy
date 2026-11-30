@@ -10,9 +10,8 @@ export const docsImageRoute = '/og/docs';
 // Set NEXT_PUBLIC_SITE_URL in production: it feeds canonical URLs, the sitemap and Open Graph tags.
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, '');
 
-// TODO: fill in the real GitHub location of the repository.
 export const gitConfig = {
-  user: 'your-org',
+  user: 'yashDahiwale',
   repo: 'expo-ui-easy',
   branch: 'main',
 };

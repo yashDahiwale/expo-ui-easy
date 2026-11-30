@@ -11,12 +11,12 @@ import {
 import { Row, Spacer } from '@expo/ui/jetpack-compose';
 import { fillMaxWidth, height, padding, size, weight, type ModifierConfig } from '@expo/ui/jetpack-compose/modifiers';
 import {
-  CircularProgressIndicator,
   Checkbox,
   Button,
-  FilterChip,
+  Chip,
   Host,
   RadioButton,
+  ProgressIndicator,
   Slider,
   Switch,
   Text,
@@ -121,17 +121,17 @@ const NativeControl = memo(function NativeControl(props: {
       return <Text hostProps={LIGHT_HOST}>{on ? 'ON' : 'OFF'}</Text>;
     case 'spinner':
       return on ? (
-        <CircularProgressIndicator modifiers={SPINNER_MODIFIERS} hostProps={LIGHT_HOST} />
+        <ProgressIndicator modifiers={SPINNER_MODIFIERS} hostProps={LIGHT_HOST} />
       ) : (
-        <CircularProgressIndicator progress={0} modifiers={SPINNER_MODIFIERS} hostProps={LIGHT_HOST} />
+        <ProgressIndicator progress={0} modifiers={SPINNER_MODIFIERS} hostProps={LIGHT_HOST} />
       );
     case 'chip':
       return (
-        <FilterChip selected={on} onPress={noop} hostProps={LIGHT_HOST}>
-          <FilterChip.Label>
+        <Chip variant="filter" selected={on} onPress={noop} hostProps={LIGHT_HOST}>
+          <Chip.Label>
             <Text>{`Chip ${i}`}</Text>
-          </FilterChip.Label>
-        </FilterChip>
+          </Chip.Label>
+        </Chip>
       );
   }
 });

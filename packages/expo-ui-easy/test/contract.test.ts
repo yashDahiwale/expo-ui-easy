@@ -9,6 +9,8 @@ interface Entry {
   category: string;
   kind: 'wrapped' | 'variants' | 'custom' | 'host';
   file?: string;
+  composite?: boolean;
+  staticsFrom?: string | string[];
   /** Several Expo components published as ONE of ours, chosen by the `prop` prop (`variant`, `size`). */
   variants?: { prop: string; default: string; map: Record<string, string>; staticsFrom?: string };
   requiresViews?: string[];
@@ -69,7 +71,9 @@ describe('variant families', () => {
     for (const c of families) {
       const v = c.variants!;
       expect(Object.keys(v.map), `${c.name}: default "${v.default}" is not a variant`).toContain(v.default);
-      expect(Object.values(v.map), `${c.name} should map one variant to its own Expo component`).toContain(c.name);
+      if (!c.composite) {
+        expect(Object.values(v.map), `${c.name} should map one variant to its own Expo component`).toContain(c.name);
+      }
       expect(v.prop).toMatch(/^[a-z]+$/);
     }
   });
@@ -77,7 +81,11 @@ describe('variant families', () => {
   it('only absorb Expo components that really exist, each by exactly one family', () => {
     const natives = families.flatMap(variantNatives);
     expect(natives.length).toBe(new Set(natives).size);
-    for (const native of [...natives, ...families.flatMap((c) => (c.variants?.staticsFrom ? [c.variants.staticsFrom] : []))]) {
+    const statics = families.flatMap((c) => {
+      const from = c.staticsFrom ?? c.variants?.staticsFrom;
+      return from === undefined ? [] : [from].flat();
+    });
+    for (const native of [...natives, ...statics]) {
       expect(expoExports, `${native} is not exported by @expo/ui`).toContain(native);
     }
   });
@@ -102,7 +110,8 @@ describe('contract with @expo/ui', () => {
 
   it('only lists things Expo still exports (a missing one was removed or renamed upstream)', () => {
     const ours = new Set(manifest.components.filter((c) => c.origin === 'library').map((c) => c.name));
-    const missing = [...accounted].filter((name) => !ours.has(name) && !expoExports.includes(name));
+    const composites = new Set(manifest.components.filter((c) => c.composite).map((c) => c.name));
+    const missing = [...accounted].filter((name) => !ours.has(name) && !composites.has(name) && !expoExports.includes(name));
     expect(missing, `In the manifest but no longer exported by Expo UI: ${missing.join(', ')}`).toEqual([]);
   });
 

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
-  Badge, BadgedBox, Box, Card, Column, FlowRow, HorizontalDivider, Host, Icon, ListItem, Row, Shape, Shapes, Spacer,
-  Surface, Text, VerticalDivider, background, clip, fillMaxWidth, height, paddingAll, size, weight,
+  Badge, Box, Card, Column, Divider, FlowRow, Host, Icon, ListItem, Row, Shape, Shapes, Spacer,
+  Surface, Text, background, clip, fillMaxWidth, height, paddingAll, size, weight,
 } from 'expo-ui-easy';
 import { ICONS } from '../icons';
 import { PreviewSection, StateRow } from '../ui';
@@ -146,7 +146,7 @@ export function ListItemDemo() {
             <ListItem.LeadingContent><Icon source={ICONS.star} size={24} /></ListItem.LeadingContent>
             <ListItem.TrailingContent><Text>2m</Text></ListItem.TrailingContent>
           </ListItem>
-          <HorizontalDivider />
+          <Divider />
           <ListItem modifiers={[fillMaxWidth()]}>
             <ListItem.HeadlineContent><Text>Headline only</Text></ListItem.HeadlineContent>
           </ListItem>
@@ -156,12 +156,15 @@ export function ListItemDemo() {
   );
 }
 
-export function HorizontalDividerDemo() {
+export function DividerDemo() {
   return (
-    <PreviewSection title="Thickness and color" code={`<HorizontalDivider thickness={3} color="#6750A4" />`}>
-      <HorizontalDivider />
-      <HorizontalDivider thickness={3} color="#6750A4" />
-    </PreviewSection>
+    <>
+      <PreviewSection title="Thickness and color" code={`<Divider thickness={3} color="#6750A4" />`}>
+        <Divider />
+        <Divider thickness={3} color="#6750A4" />
+      </PreviewSection>
+      <VerticalDividerDemo />
+    </>
   );
 }
 
@@ -171,7 +174,7 @@ export function VerticalDividerDemo() {
       <Host matchContents>
         <Row verticalAlignment="center" horizontalArrangement={{ spacedBy: 16 }}>
           <Text>Left</Text>
-          <VerticalDivider thickness={2} modifiers={[height(24)]} />
+          <Divider orientation="vertical" thickness={2} modifiers={[height(24)]} />
           <Text>Right</Text>
         </Row>
       </Host>
@@ -181,26 +184,29 @@ export function VerticalDividerDemo() {
 
 export function BadgeDemo() {
   return (
-    <PreviewSection title="Count and dot">
-      <Host matchContents>
-        <Row horizontalArrangement={{ spacedBy: 12 }} verticalAlignment="center">
-          <Badge><Text>3</Text></Badge>
-          <Badge containerColor="#2E7D32"><Text color="#FFFFFF">New</Text></Badge>
-          <Badge />
-        </Row>
-      </Host>
-    </PreviewSection>
+    <>
+      <PreviewSection title="Count and dot">
+        <Host matchContents>
+          <Row horizontalArrangement={{ spacedBy: 12 }} verticalAlignment="center">
+            <Badge><Text>3</Text></Badge>
+            <Badge containerColor="#2E7D32"><Text color="#FFFFFF">New</Text></Badge>
+            <Badge />
+          </Row>
+        </Host>
+      </PreviewSection>
+      <BadgedBoxDemo />
+    </>
   );
 }
 
 export function BadgedBoxDemo() {
   return (
-    <PreviewSection title="Anchored badge" description="The badge sits on the corner of the content through BadgedBox.Badge.">
+    <PreviewSection title="Anchored badge" description="The badge sits on the corner of the content through Badge.Badge.">
       <Host matchContents>
-        <BadgedBox>
-          <BadgedBox.Badge><Badge><Text>3</Text></Badge></BadgedBox.Badge>
+        <Badge variant="anchored">
+          <Badge.Badge><Badge><Text>3</Text></Badge></Badge.Badge>
           <Icon source={ICONS.favorite} size={28} />
-        </BadgedBox>
+        </Badge>
       </Host>
     </PreviewSection>
   );

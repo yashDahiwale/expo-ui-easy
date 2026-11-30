@@ -5,7 +5,7 @@
 import { Icon, Row, Shape } from '@expo/ui/jetpack-compose';
 import { paddingAll } from '@expo/ui/jetpack-compose/modifiers';
 import {
-  Button, Checkbox, CircularProgressIndicator, Host, IconButton, LinearProgressIndicator,
+  Button, Checkbox, Host, IconButton, ProgressIndicator,
   RadioButton, Slider, Switch, Text, LoadingIndicator,
 } from '../src';
 
@@ -17,11 +17,13 @@ export function validUsage() {
       {/* RN names where both worlds share the prop */}
       <Switch value onValueChange={(v: boolean) => void v} disabled testID="t" accessibilityLabel="x" />
       <Checkbox value={false} onValueChange={() => {}} />
+      <Checkbox variant="tri-state" state="indeterminate" onPress={() => {}} />
       <RadioButton selected onPress={() => {}} disabled />
       {/* Expo names and full Expo props everywhere else */}
       <Switch value colors={{ checkedTrackColor: 'red' }} modifiers={[paddingAll(4)]}>
         <Switch.ThumbContent><Row /></Switch.ThumbContent>
       </Switch>
+      <Lib.Switch variant="sync" isOn={useNativeState(false)} />
       <Slider value={0.5} min={0} max={10} steps={9} onValueChange={(v: number) => void v} onValueChangeFinished={() => {}} disabled />
       <Slider>
         <Slider.Thumb><Row /></Slider.Thumb>
@@ -36,8 +38,12 @@ export function validUsage() {
       {/* Text keeps Expo's `style`; RN's numberOfLines is accepted */}
       <Text numberOfLines={2} style={{ fontWeight: '700' }} containerStyle={{ width: '100%' }}>Hello</Text>
       {/* Progress indicators keep Expo's names and props */}
-      <CircularProgressIndicator progress={0.4} strokeWidth={6} strokeCap="round" />
-      <LinearProgressIndicator style={{ width: '80%' }} />
+      <ProgressIndicator progress={0.4} strokeWidth={6} strokeCap="round" />
+      <ProgressIndicator variant="linear" style={{ width: '80%' }} />
+      <ProgressIndicator variant="circular-wavy" amplitude={0.5} />
+      <ProgressIndicator variant="linear-wavy" waveSpeed={0} />
+      <Slider variant="range" startValue={0.2} endValue={0.8} />
+      <Slider variant="vertical" reverseDirection />
       <LoadingIndicator />
     </Host>
   );
@@ -61,7 +67,7 @@ export function invalidUsage() {
       {/* @ts-expect-error unknown Expo prop */}
       <Button colour="red">x</Button>
       {/* @ts-expect-error there is no ActivityIndicator-style `animating` prop on Expo's progress indicator */}
-      <CircularProgressIndicator animating />
+      <ProgressIndicator animating />
       {/* @ts-expect-error Expo's maxLines is replaced by RN's numberOfLines */}
       <Text maxLines={2}>x</Text>
       {/* @ts-expect-error Text's `style` is Expo's TextStyle: unknown keys are rejected */}
@@ -76,9 +82,9 @@ export function invalidUsage() {
 // Second wave: inputs, layout, overlays, bars
 // ---------------------------------------------------------------------------------------------
 import {
-  AlertDialog, Card, Column, DropdownMenu, FilterChip, FloatingActionButton, LazyColumn, ListItem,
-  ModalBottomSheet, NavigationBar, NavigationBarItem, SegmentedButton,
-  SingleChoiceSegmentedButtonRow, Surface, TextField, ToggleButton, TopAppBar, useNativeState,
+  AlertDialog, BottomSheet, Card, Carousel, Chip, Column, DateTimePicker, FloatingActionButton, LazyColumn, ListItem,
+  BottomNavigationBar, Menu, PagerView, SegmentedButton, Snackbar, Tooltip,
+  Surface, TextField, ToggleButton, TopAppBar, useNativeState,
 } from '../src';
 
 export function Second() {
@@ -90,11 +96,14 @@ export function Second() {
         <TextField.Label><Text>Label</Text></TextField.Label>
       </TextField>
       <TextField variant="outlined" value={text} onChangeText={() => {}} singleLine />
-      <FilterChip selected onPress={() => {}} disabled><Text>Chip</Text></FilterChip>
+      <TextField variant="basic" value={text}>
+        <TextField.DecorationBox><TextField.InnerTextField /></TextField.DecorationBox>
+      </TextField>
+      <Chip variant="filter" selected onPress={() => {}} disabled><Text>Chip</Text></Chip>
       <ToggleButton checked onValueChange={(v: boolean) => void v} disabled><Text>Bold</Text></ToggleButton>
-      <SingleChoiceSegmentedButtonRow>
+      <SegmentedButton mode="single">
         <SegmentedButton selected onPress={() => {}}><Text>A</Text></SegmentedButton>
-      </SingleChoiceSegmentedButtonRow>
+      </SegmentedButton>
       <Surface onPress={() => {}} color="red"><Text>x</Text></Surface>
       <FloatingActionButton onPress={() => {}} containerColor="red"><Icon source={iconSource} /></FloatingActionButton>
       <Card elevation={4}><ListItem><ListItem.HeadlineContent><Text>Title</Text></ListItem.HeadlineContent></ListItem></Card>
@@ -104,12 +113,30 @@ export function Second() {
         <AlertDialog.Title><Text>Title</Text></AlertDialog.Title>
         <AlertDialog.ConfirmButton><Button variant="text" onPress={() => {}}>OK</Button></AlertDialog.ConfirmButton>
       </AlertDialog>
-      <ModalBottomSheet onDismissRequest={() => {}}><Text>Sheet</Text></ModalBottomSheet>
-      <DropdownMenu expanded onDismissRequest={() => {}}><Text>Menu</Text></DropdownMenu>
+      <AlertDialog variant="basic" onDismissRequest={() => {}}><Text>Custom</Text></AlertDialog>
+      <BottomSheet onDismissRequest={() => {}}><Text>Sheet</Text></BottomSheet>
+      <Menu expanded onDismissRequest={() => {}}><Text>Menu</Text></Menu>
+      <Menu variant="popup" expanded><Menu.Group><Text>Group</Text></Menu.Group></Menu>
+      <Menu variant="exposed" expanded><Menu.Content expanded><Text>Menu item</Text></Menu.Content></Menu>
+      <Menu.Item selected onPress={() => {}}><Menu.Item.Text><Text>Selected</Text></Menu.Item.Text></Menu.Item>
+      <Snackbar actionContentColor="yellow" />
+      <Tooltip><Tooltip.PlainTooltip><Text>Help</Text></Tooltip.PlainTooltip><Text>Anchor</Text></Tooltip>
+      <PagerView initialPage={1} onSettledPageChange={() => {}} beyondViewportPageCount={2}>
+        <Text>One</Text><Text>Two</Text>
+      </PagerView>
+      <Carousel variant="uncontained" itemWidth={120}><Text>Item</Text></Carousel>
+      <Carousel variant="centered-hero" preferredItemWidth={180}><Text>Hero</Text></Carousel>
+      <DateTimePicker type="time" is24Hour />
+      <DateTimePicker type="date-time" />
+      <DateTimePicker type="date" dialog onDismissRequest={() => {}} />
+      <DateTimePicker type="time" dialog onDismissRequest={() => {}} />
+      <DateTimePicker type="range" dialog onDismissRequest={() => {}} />
       <TopAppBar><TopAppBar.Title><Text>Bar</Text></TopAppBar.Title></TopAppBar>
-      <NavigationBar>
-        <NavigationBarItem selected onPress={() => {}} disabled><NavigationBarItem.Label><Text>Home</Text></NavigationBarItem.Label></NavigationBarItem>
-      </NavigationBar>
+      <BottomNavigationBar>
+        <BottomNavigationBar.Item selected onPress={() => {}} disabled>
+          <BottomNavigationBar.Item.Label><Text>Home</Text></BottomNavigationBar.Item.Label>
+        </BottomNavigationBar.Item>
+      </BottomNavigationBar>
     </Host>
   );
 }
@@ -120,32 +147,36 @@ export function SecondInvalid() {
       {/* @ts-expect-error TextField's onValueChange is exposed as onChangeText */}
       <TextField onValueChange={() => {}} />
       {/* @ts-expect-error onClick is exposed as onPress on chips */}
-      <FilterChip selected onClick={() => {}}><Text>x</Text></FilterChip>
+      <Chip variant="filter" selected onClick={() => {}}><Text>x</Text></Chip>
       {/* @ts-expect-error onCheckedChange is exposed as onValueChange on toggle buttons */}
       <ToggleButton checked onCheckedChange={() => {}}><Text>x</Text></ToggleButton>
       {/* @ts-expect-error onDismissRequest is required by the bottom sheet (Expo requires it) */}
-      <ModalBottomSheet><Text>x</Text></ModalBottomSheet>
+      <BottomSheet><Text>x</Text></BottomSheet>
       {/* @ts-expect-error placeholder is a string, not a Compose element */}
       <TextField placeholder={<Text>x</Text>} />
-      {/* @ts-expect-error NavigationBarItem requires `selected` */}
-      <NavigationBarItem />
+      {/* @ts-expect-error Android has no combined date-time dialog */}
+      <DateTimePicker type="date-time" dialog onDismissRequest={() => {}} />
+      {/* @ts-expect-error centered-hero carousels don't take itemWidth */}
+      <Carousel variant="centered-hero" itemWidth={100}><Text>x</Text></Carousel>
+      {/* @ts-expect-error BottomNavigationBar.Item requires `selected` */}
+      <BottomNavigationBar.Item />
     </>
   );
 }
 
-// Expo's own `style` (DropdownMenu) is kept; the Host's layout style is `containerStyle`.
+// Expo's own `style` (Menu dropdown variant) is kept; the Host's layout style is `containerStyle`.
 export function DropdownStyle() {
   return (
-    <DropdownMenu expanded onDismissRequest={() => {}} style={{ width: 100 }} containerStyle={{ alignSelf: 'flex-start' }}>
+    <Menu expanded onDismissRequest={() => {}} style={{ width: 100 }} containerStyle={{ alignSelf: 'flex-start' }}>
       <Text>x</Text>
-    </DropdownMenu>
+    </Menu>
   );
 }
 
 // ---------------------------------------------------------------------------------------------
 // NativeList + diagnostics
 // ---------------------------------------------------------------------------------------------
-import { HorizontalDivider, HostDebugOverlay, NativeList, useHostStats } from '../src';
+import { Divider, HostDebugOverlay, NativeList, useHostStats } from '../src';
 
 interface Row { id: number; title: string }
 declare const rows: readonly Row[];
@@ -160,7 +191,7 @@ export function ListUsage() {
         keyExtractor={(item) => String(item.id)}
         ListHeaderComponent={<Text>Header</Text>}
         ListEmptyComponent={<Text>Empty</Text>}
-        ItemSeparatorComponent={<HorizontalDivider />}
+        ItemSeparatorComponent={<Divider />}
         onEndReached={() => {}}
         onEndReachedThreshold={6}
         refreshing={false}
@@ -260,6 +291,42 @@ export const removed = [
   Lib.TextButton,
   // @ts-expect-error use <TextField variant="outlined">
   Lib.OutlinedTextField,
+  // @ts-expect-error use <TextField variant="basic">
+  Lib.BasicTextField,
+  // @ts-expect-error use <Checkbox variant="tri-state">
+  Lib.TriStateCheckbox,
+  // @ts-expect-error use <Chip variant="filter">
+  Lib.FilterChip,
+  // @ts-expect-error use <Slider variant="range">
+  Lib.RangeSlider,
+  // @ts-expect-error use <ProgressIndicator variant="linear">
+  Lib.LinearProgressIndicator,
+  // @ts-expect-error use <Divider orientation="vertical">
+  Lib.VerticalDivider,
+  // @ts-expect-error use <Badge variant="anchored">
+  Lib.BadgedBox,
+  // @ts-expect-error use <SearchBar variant="docked">
+  Lib.DockedSearchBar,
+  // @ts-expect-error use <DateTimePicker type="range">
+  Lib.DateRangePicker,
+  // @ts-expect-error use <PagerView>
+  Lib.HorizontalPager,
+  // @ts-expect-error use <Carousel variant="centered-hero">
+  Lib.HorizontalCenteredHeroCarousel,
+  // @ts-expect-error use <AlertDialog variant="basic">
+  Lib.BasicAlertDialog,
+  // @ts-expect-error use <BottomSheet>
+  Lib.ModalBottomSheet,
+  // @ts-expect-error use <Menu variant="exposed">
+  Lib.ExposedDropdownMenuBox,
+  // @ts-expect-error use <Tooltip>
+  Lib.TooltipBox,
+  // @ts-expect-error use <BottomNavigationBar>
+  Lib.NavigationBar,
+  // @ts-expect-error use <BottomNavigationBar.Item>
+  Lib.NavigationBarItem,
+  // @ts-expect-error use <FloatingToolbar>
+  Lib.HorizontalFloatingToolbar,
   // @ts-expect-error use <IconButton variant="filled">
   Lib.FilledIconButton,
   // @ts-expect-error use <FloatingActionButton size="extended">

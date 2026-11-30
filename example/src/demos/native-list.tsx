@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { CircularProgressIndicator, HorizontalDivider, Icon, ListItem, NativeList, Text, size } from 'expo-ui-easy';
+import { Divider, Icon, ListItem, NativeList, ProgressIndicator, Text, size } from 'expo-ui-easy';
 import { ICONS } from '../icons';
 import { ActionButton, StateRow } from '../ui';
 import { space, useTheme } from '../theme';
@@ -67,10 +67,10 @@ export function NativeListDemo() {
         keyExtractor={(item) => String(item.id)}
         ListHeaderComponent={<Text variant="titleMedium">Header (a Compose element)</Text>}
         ListFooterComponent={
-          loadingMore ? <CircularProgressIndicator modifiers={[size(32, 32)]} /> : <Text>{rows.length >= MAX ? 'End of list' : 'Footer'}</Text>
+          loadingMore ? <ProgressIndicator modifiers={[size(32, 32)]} /> : <Text>{rows.length >= MAX ? 'End of list' : 'Footer'}</Text>
         }
         ListEmptyComponent={<Text>Nothing here. Press Reset 100.</Text>}
-        ItemSeparatorComponent={<HorizontalDivider />}
+        ItemSeparatorComponent={<Divider />}
         onEndReached={onEndReached}
         refreshing={refreshing}
         onRefresh={onRefresh}

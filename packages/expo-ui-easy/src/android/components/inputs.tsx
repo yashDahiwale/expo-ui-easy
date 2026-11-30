@@ -21,7 +21,7 @@ interface TextInputAliases {
   editable?: boolean;
 }
 
-type ExpoTextField = typeof Expo.TextField | typeof Expo.OutlinedTextField;
+type ExpoTextField = typeof Expo.TextField | typeof Expo.OutlinedTextField | typeof Expo.BasicTextField;
 type BaseTextFieldProps<C extends ExpoTextField> = Omit<
   NativeProps<ComponentProps<C>, typeof TEXT_FIELD_RENAME>,
   'onChangeText'
@@ -64,8 +64,8 @@ function createTextField<C extends ExpoTextField>(
 }
 
 /**
- * One text field, two Material3 looks: `filled` (default, Expo's `TextField`) or `outlined` (`OutlinedTextField`).
- * The slots (`TextField.Label`, `.LeadingIcon`, `.SupportingText`, ...) are Expo's and work with both.
+ * One text field with three forms: `filled` (default), `outlined`, or the undecorated `basic`.
+ * Expo's Material and basic-text slots are all exposed from the same component.
  */
 export const TextField = createVariants({
   displayName: 'TextField',
@@ -74,7 +74,8 @@ export const TextField = createVariants({
   variants: {
     filled: createTextField(Expo.TextField, 'TextField'),
     outlined: createTextField(Expo.OutlinedTextField, 'TextField'),
+    basic: createTextField(Expo.BasicTextField, 'TextField'),
   },
-  staticsFrom: Expo.TextField,
+  staticsFrom: Object.assign({}, Expo.TextField, Expo.BasicTextField),
 });
 export type TextFieldProps = ComponentProps<typeof TextField>;

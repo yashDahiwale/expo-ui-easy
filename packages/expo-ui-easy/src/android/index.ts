@@ -17,6 +17,20 @@ export type { HostStats } from './internal/host-stats';
 // Hand-written components. Families that differ only in look take a `variant` prop (`size` for FABs).
 export { Button } from './components/buttons';
 export type { ButtonProps } from './components/buttons';
+export { BottomNavigationBar, FloatingToolbar } from './components/bars';
+export type {
+  BottomNavigationBarItemProps,
+  BottomNavigationBarProps,
+  FloatingToolbarProps,
+} from './components/bars';
+export { Menu } from './components/menus';
+export type { MenuProps } from './components/menus';
+export { BottomSheet, Snackbar, Tooltip } from './components/overlays';
+export type { BottomSheetProps, BottomSheetRef, SnackbarProps, SnackbarRef, TooltipProps, TooltipRef } from './components/overlays';
+export { DateTimePicker } from './components/pickers';
+export type { DateTimePickerProps } from './components/pickers';
+export { PagerView } from './components/scrollables';
+export type { PagerViewDragInteraction, PagerViewHandle, PagerViewProps } from './components/scrollables';
 export { TextField } from './components/inputs';
 export type { TextFieldProps } from './components/inputs';
 export { Text } from './components/text';

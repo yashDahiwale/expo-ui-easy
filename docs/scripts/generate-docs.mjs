@@ -1,5 +1,5 @@
 // Generates the component documentation from the manifest and the REAL TypeScript types:
-//   content/docs/components/<category>/<slug>.mdx   one page per component (+ meta.json for the sidebar)
+//   content/docs/components/<slug>.mdx              one page per component (+ meta.json for the sidebar)
 //   content/docs/components/index.mdx               overview
 //   generated/props.json                            props tables, rendered by <PropsTable name="..." />
 // Hand-written pages live in content/docs/*; curated examples in examples/<Name>.tsx are embedded when present.
@@ -32,7 +32,7 @@ const categoryInfo = Object.fromEntries(CATEGORIES.map(([key, title, blurb]) => 
 
 const kebab = (name) => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2').toLowerCase();
 const slug = (c) => kebab(c.name);
-const pageUrl = (c) => `/docs/components/${c.category}/${slug(c)}`;
+const pageUrl = (c) => `/docs/components/${slug(c)}`;
 
 // ---------------------------------------------------------------------------------------------
 // 1. Props from the real types
@@ -143,7 +143,8 @@ function intro(c) {
   if (c.variants) return `One component for ${Object.keys(c.variants.map).length} Expo UI components: \`${c.variants.prop}\` picks ${Object.entries(c.variants.map).map(([k, v]) => `\`"${k}"\` (Expo's \`${v}\`)`).join(', ')}. The default is \`"${c.variants.default}"\`. Every other prop is Expo's. See the ${link}.`;
   if (c.name === 'Button') return `Expo UI's \`${c.name}\` with two additions: \`startIcon\` and \`endIcon\`, with Material 3 icon padding applied automatically. A plain string child becomes a Compose \`Text\`. Everything else is Expo's. See the ${link}.`;
   if (c.name === 'Text') return `Expo UI's \`Text\`, with React Native's \`numberOfLines\` and a \`variant\` prop that picks a Material 3 type role (shorthand for \`style.typography\`; every key in \`style\` overrides it). See the ${link}.`;
-  if (c.kind === 'custom') return `Expo UI's \`${c.name}\` with React Native names for the props both share (\`onChangeText\`, \`placeholder\`, \`secureTextEntry\`, \`multiline\`, \`editable\`). \`value\` is Expo's \`useNativeState\`. See the ${link}.`;
+  if (c.name === 'TextField') return `Expo UI's text fields with React Native names for the props both share (\`onChangeText\`, \`placeholder\`, \`secureTextEntry\`, \`multiline\`, \`editable\`). \`value\` is Expo's \`useNativeState\`. See the ${link}.`;
+  if (c.kind === 'custom') return `A focused expo-ui-easy component that preserves the relevant Expo UI props while consolidating related native primitives behind one typed API. See the ${link}.`;
   return `Expo UI's \`${c.name}\`, wrapped so it works on its own (it creates a \`Host\` around itself) or inside your own \`Host\`, and accepts the React Native names for the props both worlds share. Expo's props, types and sub-components are unchanged. See the ${link}.`;
 }
 const category = (c) => c.category;
@@ -181,40 +182,38 @@ function description(c, rows) {
 }
 
 rmSync(outDir, { recursive: true, force: true });
-for (const [key] of CATEGORIES) {
-  const group = components.filter((c) => c.category === key);
-  if (group.length === 0) continue;
-  mkdirSync(join(outDir, key), { recursive: true });
-  for (const c of group) {
-    const rows = propsByComponent[c.name] ?? [];
-    const examplePath = join(docsRoot, 'examples', `${c.name}.tsx`);
-    const example = existsSync(examplePath)
-      ? `## Example\n\n\`\`\`tsx title="${c.name}.tsx"\n${readFileSync(examplePath, 'utf8').trimEnd()}\n\`\`\`\n`
-      : '';
-    const sections = [
-      `---\ntitle: ${c.name}\ndescription: ${JSON.stringify(description(c, rows))}\n---\n`,
-      intro(c) + '\n',
-      nativeViewSection(c),
-      `## Import\n\n\`\`\`tsx\nimport { ${c.name} } from 'expo-ui-easy';\n\`\`\`\n`,
-      example,
-      `## Props\n\n<PropsTable name="${c.name}" />\n`,
-      namesSection(c, rows),
-      c.kind === 'host' ? '' : hostSection(c) + '\n',
-    ].filter(Boolean);
-    writeFileSync(join(outDir, key, `${slug(c)}.mdx`), sections.join('\n'));
-  }
-  writeFileSync(join(outDir, key, 'meta.json'), JSON.stringify({ title: categoryInfo[key].title, pages: group.map(slug) }, null, 2) + '\n');
+mkdirSync(outDir, { recursive: true });
+for (const c of components) {
+  const rows = propsByComponent[c.name] ?? [];
+  const examplePath = join(docsRoot, 'examples', `${c.name}.tsx`);
+  const example = existsSync(examplePath)
+    ? `## Example\n\n\`\`\`tsx title="${c.name}.tsx"\n${readFileSync(examplePath, 'utf8').trimEnd()}\n\`\`\`\n`
+    : '';
+  const sections = [
+    `---\ntitle: ${c.name}\ndescription: ${JSON.stringify(description(c, rows))}\n---\n`,
+    intro(c) + '\n',
+    nativeViewSection(c),
+    `## Import\n\n\`\`\`tsx\nimport { ${c.name} } from 'expo-ui-easy';\n\`\`\`\n`,
+    example,
+    `## Props\n\n<PropsTable name="${c.name}" />\n`,
+    namesSection(c, rows),
+    c.kind === 'host' ? '' : hostSection(c) + '\n',
+  ].filter(Boolean);
+  writeFileSync(join(outDir, `${slug(c)}.mdx`), sections.join('\n'));
 }
 
-const indexSections = CATEGORIES.map(([key, title, blurb]) => {
-  const group = components.filter((c) => c.category === key);
-  if (group.length === 0) return '';
-  return `## ${title}\n\n${blurb}\n\n${group.map((c) => `- [\`${c.name}\`](${pageUrl(c)})`).join('\n')}\n`;
+const alphabetical = [...components].sort((a, b) => a.name.localeCompare(b.name));
+const componentCards = alphabetical.map((c) => {
+  const title = c.name;
+  return `<a className="not-prose group rounded-2xl border border-fd-border bg-fd-card p-5 transition hover:-translate-y-0.5 hover:border-fd-primary/50 hover:shadow-lg" href="${pageUrl(c)}"><div className="flex items-center justify-between gap-3"><code className="text-base font-semibold">${title}</code><span className="text-fd-muted-foreground transition group-hover:translate-x-1">→</span></div><p className="m-2 mb-0 text-sm text-fd-muted-foreground">Examples, props, slots and Host sizing</p></a>`;
 }).join('\n');
 writeFileSync(
   join(outDir, 'index.mdx'),
-  `---\ntitle: Components\ndescription: ${JSON.stringify(`All ${components.length} expo-ui-easy components for React Native, grouped by category, with generated props tables.`)}\n---\n\nEvery component keeps its Expo UI name. Each page shows the props generated from the real TypeScript types, which props use a React Native name, and how the component sizes its \`Host\`.\n\n${indexSections}\n## Re-exported unchanged\n\nThese come straight from Expo UI, so their props keep Expo's names: ${manifest.passthrough.map((n) => `\`${n}\``).join(', ')}. Expo's modifiers (\`background\`, \`paddingAll\`, \`fillMaxWidth\`, ...) are re-exported too.\n`,
+  `---\ntitle: Components\ndescription: ${JSON.stringify(`Explore all ${components.length} expo-ui-easy components for React Native, with generated prop references.`)}\n---\n\nRelated Expo UI components are consolidated into typed families. Pick a component below to see examples, props, slots and Host sizing.\n\n<div className="my-8 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">\n${componentCards}\n</div>\n\n## Re-exported unchanged\n\nThese come straight from Expo UI, so their props keep Expo's names: ${manifest.passthrough.map((n) => `\`${n}\``).join(', ')}. Expo's modifiers (\`background\`, \`paddingAll\`, \`fillMaxWidth\`, ...) are re-exported too.\n`,
 );
-writeFileSync(join(outDir, 'meta.json'), JSON.stringify({ title: 'Components', pages: ['index', ...CATEGORIES.filter(([k]) => components.some((c) => c.category === k)).map(([k]) => k)] }, null, 2) + '\n');
+writeFileSync(
+  join(outDir, 'meta.json'),
+  JSON.stringify({ title: 'Components', pages: ['index', ...alphabetical.map(slug)] }, null, 2) + '\n',
+);
 
 console.log(`docs: ${components.length} component pages, ${Object.values(propsByComponent).reduce((n, r) => n + r.length, 0)} props`);
