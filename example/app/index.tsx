@@ -69,7 +69,7 @@ export default function ComponentIndex(): ReactNode {
     <View style={styles.listHeader}>
       {!IS_ANDROID ? (
         <Notice tone="danger" title="Android only">
-          expo-ui-easy renders Jetpack Compose. Run `npx expo run:android` to see the components.
+          Expo UI Easy renders Jetpack Compose. Run `npx expo run:android` to see the components.
         </Notice>
       ) : null}
       <TextInput

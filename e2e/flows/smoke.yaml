@@ -3,7 +3,7 @@ appId: dev.expouieasy.example
 ---
 - launchApp:
     clearState: true
-- assertVisible: "expo-ui-easy"
+- assertVisible: "Expo UI Easy"
 - assertVisible: "Search components"
 - inputText: "slider"
 - assertVisible: "Slider"

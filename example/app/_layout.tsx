@@ -24,7 +24,7 @@ export default function RootLayout(): ReactNode {
           headerShadowVisible: false,
           contentStyle: { backgroundColor: t.bg },
         }}>
-        <Stack.Screen name="index" options={{ title: 'expo-ui-easy' }} />
+        <Stack.Screen name="index" options={{ title: 'Expo UI Easy' }} />
         <Stack.Screen name="component/[slug]" options={{ title: '' }} />
         <Stack.Screen name="stress" options={{ title: 'Stress test' }} />
       </Stack>

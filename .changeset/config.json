@@ -7,5 +7,5 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["expo-ui-easy-example", "expo-ui-easy-monorepo"]
+  "ignore": ["expo-ui-easy-example"]
 }

@@ -1,6 +1,30 @@
 # Expo UI Easy (Android / Jetpack Compose)
 
-Expo UI's Jetpack Compose components, usable like normal React Native components.
+[![npm version](https://img.shields.io/npm/v/expo-ui-easy.svg)](https://www.npmjs.com/package/expo-ui-easy)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+Expo UI's Jetpack Compose components, usable like normal React Native components. The package targets **Expo SDK 58
+on Android** and requires a development build for native features not bundled with Expo Go.
+
+## Install
+
+```bash
+npx expo install expo-ui-easy @expo/ui
+```
+
+```tsx
+import { Button, Host, Switch, Text } from 'expo-ui-easy';
+
+export function Settings({ enabled, setEnabled, save }) {
+  return (
+    <Host matchContents>
+      <Text>Notifications</Text>
+      <Switch value={enabled} onValueChange={setEnabled} />
+      <Button onPress={save}>Save</Button>
+    </Host>
+  );
+}
+```
 
 **Rule: Expo UI is the source of truth.** Prop types and sub-components
 (`Switch.ThumbContent`, `Slider.Thumb`, `AlertDialog.Title`, ...) come directly from Expo. Related Expo components
@@ -145,3 +169,10 @@ Families that differ only in look are `kind: "variants"` entries (see `variants`
 fail to compile, and generated checks confirm the manifest still matches Expo's prop types. `npm test` covers the prop
 translation and the **contract tests**: a new, removed or renamed `@expo/ui` export, an unknown native view, or a stale
 generated file fails the run.
+
+## Support and license
+
+- [Documentation and examples](https://github.com/yashDahiwale/expo-ui-easy/tree/main/docs)
+- [Issue tracker](https://github.com/yashDahiwale/expo-ui-easy/issues)
+- [Security policy](https://github.com/yashDahiwale/expo-ui-easy/security/policy)
+- [MIT License](LICENSE)

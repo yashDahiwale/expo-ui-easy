@@ -1,0 +1,40 @@
+name: Bug report
+description: Report reproducible incorrect behavior in Expo UI Easy
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Use this form for bugs in the published package. For security issues, follow SECURITY.md instead.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the expected and actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Provide a minimal code sample or repository.
+    validations:
+      required: true
+  - type: input
+    id: package-version
+    attributes:
+      label: Expo UI Easy version
+      placeholder: 0.0.3
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Expo SDK, @expo/ui, React Native and device/emulator details.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      render: text

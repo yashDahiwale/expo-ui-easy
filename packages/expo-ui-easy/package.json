@@ -9,7 +9,9 @@
     "expo-ui",
     "jetpack-compose",
     "material3",
-    "android"
+    "android",
+    "typescript",
+    "component-library"
   ],
   "repository": {
     "url": "git+https://github.com/yashDahiwale/expo-ui-easy.git",
@@ -69,7 +71,8 @@
     ]
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "provenance": true
   },
   "peerDependencies": {
     "@expo/ui": ">=58.0.28 <59.0.0",

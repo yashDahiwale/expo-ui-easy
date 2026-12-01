@@ -121,7 +121,7 @@ function MissingViewsNotice({ views }: { views: readonly string[] }): ReactNode 
 export function PlatformNotice({ what = 'This preview' }: { what?: string }): ReactNode {
   return IS_ANDROID ? null : (
     <Notice tone="danger" title="Android only">
-      {`${what} needs Jetpack Compose. expo-ui-easy currently supports Android: run \`npx expo run:android\`.`}
+      {`${what} needs Jetpack Compose. Expo UI Easy currently supports Android: run \`npx expo run:android\`.`}
     </Notice>
   );
 }

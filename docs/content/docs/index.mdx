@@ -1,16 +1,16 @@
 ---
 title: "Introduction"
-description: "expo-ui-easy wraps Expo UI's Jetpack Compose components for React Native. Expo's names and props, React Native names for shared props, and a Host model built for speed."
+description: "Expo UI Easy wraps Expo UI's Jetpack Compose components for React Native. Expo's names and props, React Native names for shared props, and a Host model built for speed."
 ---
 
-**expo-ui-easy** is a typed layer over [Expo UI](https://docs.expo.dev/versions/latest/sdk/ui/jetpack-compose/)'s
+**Expo UI Easy** is a typed layer over [Expo UI](https://docs.expo.dev/versions/latest/sdk/ui/jetpack-compose/)'s
 Jetpack Compose components. It does three things and tries to do nothing else:
 
 1. **Keeps Expo's names.** `Button`, `ListItem`, `AlertDialog.Title`, `colors`, `modifiers`: exactly as Expo UI
    documents them. There is no parallel vocabulary to learn.
 2. **Uses React Native names only where both worlds share a prop.** `onPress`, `disabled`, `onValueChange`, `style`,
    `testID`, `numberOfLines`, `onChangeText`. See [Naming](/docs/concepts/naming).
-3. **Manages the Compose `Host` for you.** Expo UI components must live inside a `Host`. expo-ui-easy creates one when you use a
+3. **Manages the Compose `Host` for you.** Expo UI components must live inside a `Host`. Expo UI Easy creates one when you use a
    component on its own, and gets out of the way when you put a [`Host`](/docs/concepts/host) around a whole screen.
 
 ```tsx

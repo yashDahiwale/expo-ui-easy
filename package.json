@@ -18,7 +18,7 @@
     "example": "npm run android -w example",
     "example:tunnel": "npm run tunnel -w example",
     "changeset": "changeset",
-    "release": "npm run build && changeset publish",
+    "release": "npm run typecheck && npm test && npm run build && npm run verify-package -w expo-ui-easy && changeset publish",
     "bench": "node e2e/bench/run.mjs --adb",
     "test:bench": "node --test e2e/bench/lib.test.mjs",
     "e2e": "maestro test e2e/flows",

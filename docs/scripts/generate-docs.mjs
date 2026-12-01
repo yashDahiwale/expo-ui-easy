@@ -4,6 +4,7 @@
 //   generated/props.json                            props tables, rendered by <PropsTable name="..." />
 // Hand-written pages live in content/docs/*; curated examples in examples/<Name>.tsx are embedded when present.
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
@@ -11,6 +12,7 @@ import ts from 'typescript';
 const docsRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = join(docsRoot, '..');
 const packageRoot = join(repoRoot, 'packages', 'expo-ui-easy');
+const require = createRequire(import.meta.url);
 const manifest = JSON.parse(readFileSync(join(packageRoot, 'manifest', 'components.json'), 'utf8'));
 const outDir = join(docsRoot, 'content', 'docs', 'components');
 
@@ -47,7 +49,9 @@ writeFileSync(
     components.map((c) => `export type P_${c.name} = ComponentProps<typeof L.${c.name}>;`).join('\n') + '\n',
 );
 
-const reactTypes = join(repoRoot, 'node_modules', '@types', 'react');
+const packagePath = (name) => dirname(require.resolve(`${name}/package.json`));
+const reactTypes = packagePath('@types/react');
+const reactNativeTypes = join(packagePath('react-native'), 'types_generated', 'index.d.ts');
 const program = ts.createProgram([probePath], {
   jsx: ts.JsxEmit.ReactJSX,
   module: ts.ModuleKind.ESNext,
@@ -58,11 +62,28 @@ const program = ts.createProgram([probePath], {
   skipLibCheck: true,
   noEmit: true,
   types: [],
-  baseUrl: repoRoot,
-  paths: { react: [reactTypes], 'react/*': [`${reactTypes}/*`] },
+  baseUrl: docsRoot,
+  paths: {
+    react: [reactTypes],
+    'react/*': [`${reactTypes}/*`],
+    'react-native': [reactNativeTypes],
+    'react-native/*': [`${packagePath('react-native')}/*`],
+    '@expo/ui': [packagePath('@expo/ui')],
+    '@expo/ui/*': [`${packagePath('@expo/ui')}/*`],
+    'react-native-worklets': [packagePath('react-native-worklets')],
+    'react-native-worklets/*': [`${packagePath('react-native-worklets')}/*`],
+  },
 });
 const checker = program.getTypeChecker();
 const probe = program.getSourceFile(probePath);
+const diagnostics = ts.getPreEmitDiagnostics(program).filter((diagnostic) => diagnostic.category === ts.DiagnosticCategory.Error);
+if (diagnostics.length > 0) {
+  const message = diagnostics
+    .slice(0, 20)
+    .map((diagnostic) => ts.flattenDiagnosticMessageText(diagnostic.messageText, '\n'))
+    .join('\n');
+  throw new Error(`Failed to read Expo UI Easy component types for docs generation:\n${message}`);
+}
 
 const clean = (text) => text.replace(/\bL\./g, '').replace(/____ColorValue_Internal/g, 'ColorValue').replace(/\s+/g, ' ').trim();
 const truncate = (text, max) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
@@ -125,7 +146,10 @@ for (const c of components) {
   rows.sort((a, b) => Number(a.optional) - Number(b.optional) || ORIGIN_ORDER[a.origin] - ORIGIN_ORDER[b.origin] || a.name.localeCompare(b.name));
   propsByComponent[c.name] = rows;
 }
+rmSync(probePath, { force: true });
 writeFileSync(join(docsRoot, 'generated', 'props.json'), JSON.stringify(propsByComponent));
+const propCount = Object.values(propsByComponent).reduce((count, rows) => count + rows.length, 0);
+if (propCount === 0) throw new Error('Docs generation produced no component props.');
 
 // ---------------------------------------------------------------------------------------------
 // 2. Pages
@@ -137,14 +161,14 @@ const RN_ALIAS_TEXT = {
 
 function intro(c) {
   const link = '[Expo UI Jetpack Compose docs](https://docs.expo.dev/versions/latest/sdk/ui/jetpack-compose/)';
-  if (c.name === 'NativeList') return 'A FlatList-style list on **one** `Host` with Expo\'s recycling `LazyColumn`. This is a recipe built by expo-ui-easy, not an Expo UI export. See [NativeList](/docs/concepts/native-list) for how it works.';
+  if (c.name === 'NativeList') return 'A FlatList-style list on **one** `Host` with Expo\'s recycling `LazyColumn`. This is a recipe built by Expo UI Easy, not an Expo UI export. See [NativeList](/docs/concepts/native-list) for how it works.';
   if (c.name === 'Host') return 'Expo UI\'s `Host`, plus one thing: it tells the components inside that a Compose root already exists, so they render as bare Compose nodes. See [The Host model](/docs/concepts/host).';
   if (c.name === 'RNHostView') return 'Embeds a React Native view inside a Compose tree. Components used inside it create their own `Host` again.';
   if (c.variants) return `One component for ${Object.keys(c.variants.map).length} Expo UI components: \`${c.variants.prop}\` picks ${Object.entries(c.variants.map).map(([k, v]) => `\`"${k}"\` (Expo's \`${v}\`)`).join(', ')}. The default is \`"${c.variants.default}"\`. Every other prop is Expo's. See the ${link}.`;
   if (c.name === 'Button') return `Expo UI's \`${c.name}\` with two additions: \`startIcon\` and \`endIcon\`, with Material 3 icon padding applied automatically. A plain string child becomes a Compose \`Text\`. Everything else is Expo's. See the ${link}.`;
   if (c.name === 'Text') return `Expo UI's \`Text\`, with React Native's \`numberOfLines\` and a \`variant\` prop that picks a Material 3 type role (shorthand for \`style.typography\`; every key in \`style\` overrides it). See the ${link}.`;
   if (c.name === 'TextField') return `Expo UI's text fields with React Native names for the props both share (\`onChangeText\`, \`placeholder\`, \`secureTextEntry\`, \`multiline\`, \`editable\`). \`value\` is Expo's \`useNativeState\`. See the ${link}.`;
-  if (c.kind === 'custom') return `A focused expo-ui-easy component that preserves the relevant Expo UI props while consolidating related native primitives behind one typed API. See the ${link}.`;
+  if (c.kind === 'custom') return `A focused Expo UI Easy component that preserves the relevant Expo UI props while consolidating related native primitives behind one typed API. See the ${link}.`;
   return `Expo UI's \`${c.name}\`, wrapped so it works on its own (it creates a \`Host\` around itself) or inside your own \`Host\`, and accepts the React Native names for the props both worlds share. Expo's props, types and sub-components are unchanged. See the ${link}.`;
 }
 const category = (c) => c.category;
@@ -209,11 +233,11 @@ const componentCards = alphabetical.map((c) => {
 }).join('\n');
 writeFileSync(
   join(outDir, 'index.mdx'),
-  `---\ntitle: Components\ndescription: ${JSON.stringify(`Explore all ${components.length} expo-ui-easy components for React Native, with generated prop references.`)}\n---\n\nRelated Expo UI components are consolidated into typed families. Pick a component below to see examples, props, slots and Host sizing.\n\n<div className="my-8 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">\n${componentCards}\n</div>\n\n## Re-exported unchanged\n\nThese come straight from Expo UI, so their props keep Expo's names: ${manifest.passthrough.map((n) => `\`${n}\``).join(', ')}. Expo's modifiers (\`background\`, \`paddingAll\`, \`fillMaxWidth\`, ...) are re-exported too.\n`,
+  `---\ntitle: Components\ndescription: ${JSON.stringify(`Explore all ${components.length} Expo UI Easy components for React Native, with generated prop references.`)}\n---\n\nRelated Expo UI components are consolidated into typed families. Pick a component below to see examples, props, slots and Host sizing.\n\n<div className="my-8 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">\n${componentCards}\n</div>\n\n## Re-exported unchanged\n\nThese come straight from Expo UI, so their props keep Expo's names: ${manifest.passthrough.map((n) => `\`${n}\``).join(', ')}. Expo's modifiers (\`background\`, \`paddingAll\`, \`fillMaxWidth\`, ...) are re-exported too.\n`,
 );
 writeFileSync(
   join(outDir, 'meta.json'),
   JSON.stringify({ title: 'Components', pages: ['index', ...alphabetical.map(slug)] }, null, 2) + '\n',
 );
 
-console.log(`docs: ${components.length} component pages, ${Object.values(propsByComponent).reduce((n, r) => n + r.length, 0)} props`);
+console.log(`docs: ${components.length} component pages, ${propCount} props`);

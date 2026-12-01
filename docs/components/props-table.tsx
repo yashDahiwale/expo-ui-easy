@@ -21,7 +21,7 @@ const BADGES: Record<
     label: "RN name",
     title: "Uses the React Native name; Expo calls it something else",
   },
-  library: { label: "expo-ui-easy", title: "Added by this library" },
+  library: { label: "Expo UI Easy", title: "Added by this library" },
 };
 
 /** Props of one component, generated from the real TypeScript types (see scripts/generate-docs.mjs). */
