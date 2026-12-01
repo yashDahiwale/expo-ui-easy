@@ -1,5 +1,6 @@
 {
   "name": "expo-ui-easy-monorepo",
+  "author": "Yash Dahiwale <yash.dev.9527@gmail.com>",
   "private": true,
   "description": "Typed React Native wrappers for Expo UI's Jetpack Compose components (Android).",
   "workspaces": [
