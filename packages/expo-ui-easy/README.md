@@ -1,4 +1,4 @@
-# expo-ui-easy (Android / Jetpack Compose)
+# Expo UI Easy (Android / Jetpack Compose)
 
 Expo UI's Jetpack Compose components, usable like normal React Native components.
 

@@ -1,6 +1,6 @@
 {
   "name": "expo-ui-easy",
-  "version": "0.0.0",
+  "version": "0.0.3",
   "description": "Typed React Native wrappers for Expo UI's Jetpack Compose components (Android).",
   "license": "MIT",
   "keywords": [
@@ -11,6 +11,17 @@
     "material3",
     "android"
   ],
+  "repository": {
+    "url": "git+https://github.com/yashDahiwale/expo-ui-easy.git",
+    "type": "git",
+    "directory": "packages/expo-ui-easy"
+  },
+  "bugs": {
+    "url": "https://github.com/yashDahiwale/expo-ui-easy/issues",
+    "email": "yash.dev.9527@gmail.com"
+  },
+  "author": "Yash Dahiwale <yash.dev.9527@gmail.com>",
+  "homepage": "https://github.com/yashDahiwale/expo-ui-easy#readme",
   "source": "./src/index.ts",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
@@ -56,6 +67,9 @@
         }
       ]
     ]
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "peerDependencies": {
     "@expo/ui": ">=58.0.28 <59.0.0",

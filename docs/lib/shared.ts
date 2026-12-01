@@ -1,6 +1,6 @@
 import { createGetUrl } from 'fumadocs-core/source';
 
-export const appName = 'expo-ui-easy';
+export const appName = 'Expo UI Easy';
 export const tagline = 'Jetpack Compose components for React Native, with the names you already know';
 export const siteDescription =
   "Typed React Native wrappers for Expo UI's Jetpack Compose components. Expo's names and props, React Native names for the props both share, and a Host model built for speed.";

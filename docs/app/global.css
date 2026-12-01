@@ -11,24 +11,37 @@ html > body[data-scroll-locked] {
   --removed-body-scroll-bar-size: 0px !important;
 }
 
-.home-showcase {
-  isolation: isolate;
+.home-code {
+  color: var(--color-fd-foreground);
+  background: var(--color-fd-muted);
 }
 
-.home-aurora {
-  position: absolute;
-  inset: -180px 0 auto;
-  z-index: -1;
-  height: 720px;
-  background:
-    radial-gradient(ellipse at 25% 20%, rgba(56, 189, 248, 0.14), transparent 42%),
-    radial-gradient(ellipse at 58% 30%, rgba(99, 102, 241, 0.13), transparent 44%),
-    radial-gradient(ellipse at 78% 18%, rgba(168, 85, 247, 0.1), transparent 36%);
-  filter: blur(36px);
-  pointer-events: none;
+.home-code .syntax-keyword {
+  color: oklch(50% 0.18 300);
 }
 
-.home-glass-card {
-  background: linear-gradient(145deg, rgba(19, 23, 34, 0.82), rgba(11, 14, 20, 0.72));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+.home-code .syntax-type,
+.home-code .syntax-function {
+  color: oklch(52% 0.18 245);
+}
+
+.home-code .syntax-string,
+.home-code .syntax-number,
+.home-code .syntax-boolean {
+  color: oklch(52% 0.16 145);
+}
+
+.dark .home-code .syntax-keyword {
+  color: oklch(78% 0.14 305);
+}
+
+.dark .home-code .syntax-type,
+.dark .home-code .syntax-function {
+  color: oklch(80% 0.13 240);
+}
+
+.dark .home-code .syntax-string,
+.dark .home-code .syntax-number,
+.dark .home-code .syntax-boolean {
+  color: oklch(78% 0.13 150);
 }

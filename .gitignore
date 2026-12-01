@@ -6,3 +6,4 @@ example/ios/
 *.tsbuildinfo
 .DS_Store
 .next/
+*.tgz
