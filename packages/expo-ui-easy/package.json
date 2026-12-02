@@ -1,6 +1,6 @@
 {
   "name": "expo-ui-easy",
-  "version": "0.0.4",
+  "version": "1.0.0",
   "description": "Typed React Native wrappers for Expo UI's Jetpack Compose components (Android).",
   "license": "MIT",
   "keywords": [
