@@ -3,17 +3,33 @@
     "name": "Expo UI Easy",
     "slug": "expo-ui-easy-example",
     "scheme": "expouieasy",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "platforms": [
       "android"
     ],
+    "icon": "./assets/icon.png",
     "android": {
-      "package": "dev.expouieasy.example"
+      "package": "dev.expouieasy.example",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/adaptive-icon.png"
+      }
     },
+    "web": {"favicon": "./assets/favicon.png"},
     "plugins": [
       "expo-router"
-    ]
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "79c77720-4a21-465d-a98d-2bf8831f13c3"
+      }
+    }
   }
 }
