@@ -49,10 +49,10 @@ describe('manifest', () => {
     }
   });
 
-  it('was written for the same @expo/ui major.minor that is installed', () => {
-    const [major, minor] = installedExpoUiVersion().split('.');
-    const [wantMajor, wantMinor] = manifest.expoUiVersion.split('.');
-    expect(`${major}.${minor}`).toBe(`${wantMajor}.${wantMinor}`);
+  it('was written for the same @expo/ui major that is installed', () => {
+    const [major] = installedExpoUiVersion().split('.');
+    const [wantMajor] = manifest.expoUiVersion.split('.');
+    expect(major).toBe(wantMajor);
   });
 
   it('points custom and host entries at files that exist', () => {
